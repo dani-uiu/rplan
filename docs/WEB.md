@@ -49,7 +49,8 @@ and `--only gantt,why` just some. The first screen has to stay under 300 KB, and
 
 IndexedDB `rplan`: `files` (`name`, `at`, `text`; one record per project and one per history) and `meta`
 (`last`, the project opened last). IndexedDB `rplan-links`: projects tied to a file on disk.
-`sessionStorage` `rplan.open`: this tab's project.
+`sessionStorage` `rplan.open`: this tab's project. Without it the visit is new and starts on Home. The plan of the tour
+(`.practice/…`) lives only in the engine's memory: `changes()` in `engine.js` skips it.
 
 What keeps it safe:
 

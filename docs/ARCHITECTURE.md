@@ -39,6 +39,14 @@ files and registry entries first and applies it through a small trait, so tests 
   does (with a made-up registry in a text file) into that folder. Every test sets it; set it too when you try things.
 - While no project is open, `Ctx::path` is `<projects folder>/.plan`, `/api/project` answers `{"none": true}` and
   `D` is null: `#start` covers everything. Dialogs opened from there must work without `D`.
+- **Home** is `start.js`. Every start shows it: `/api/project` answers `none`, or on the web `beginsHome()` says it is a new
+  visit (`web.fresh`). `sessionStorage` `rplan.home` keeps it there when the page is loaded again. The small charts come
+  from `rows` in `/api/start/recent` and `/api/start/plans` (`outline` in `start.rs`).
+- **The tour** is `tour.js`: a list of steps, each with what it points at (`at`), what prepares it (`enter`) and, if the
+  person does something, how to tell (`try.done`) and how to do it for them (`try.help`). While it lasts `practice` is true
+  and `api()` sends `X-Rplan-Practice`, so the engine works on a sample of its own, never listed and deleted at the end.
+  `leaveTour()` waits for what is being saved and puts everything back; whatever opens a project is already in the queue
+  of changes and calls `quitTour()`. An answer that arrives after the tour began or ended is dropped by `api()`.
 - The page talks to its window with `window.ipc.postMessage` (`theme …`, `close`, `wait`, `stay`), and the window to
   the page with `rplanClosing()` and `rplanDropped(paths)`; all in `start.js`.
 - `build.rs` puts the icon and the manifest in `rplan.exe`. The manifest keeps Windows 11 from opening a console

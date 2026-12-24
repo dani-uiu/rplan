@@ -117,7 +117,7 @@
     const name = r.fileName || 'project' + (/\.\w+$/.exec(url.split('?')[0])?.[0] || '');
     saveAs(await r.blob(), name);
     say(W('Saved “{0}”', name));
-    if (/\.plan$/i.test(name)) copied();
+    if (/\.plan$/i.test(name) && !practice) copied();
     return true;
   };
   const PLAN_TYPE = [{ description: 'rplan', accept: { 'text/plain': ['.plan'] } }];

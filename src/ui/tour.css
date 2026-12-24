@@ -1,0 +1,14 @@
+/* rplan — the tour: what is around the thing it shows gets dark, and a card explains it. */
+#tour{position:fixed;inset:0;z-index:75;pointer-events:none}#tour[hidden]{display:none}
+#tour>*{position:fixed;pointer-events:auto}#tour>[hidden]{display:none}
+#tour .sh{background:var(--scrim)}
+#tour .cover{background:transparent}
+#tour .ring{pointer-events:none;border-radius:var(--r2);box-shadow:0 0 0 2px var(--acc),0 0 0 4px var(--panel)}
+#tour.aside{display:none}
+.tr-card{width:340px;max-width:calc(100vw / var(--zf,1) - 16px);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:12px 16px 16px}
+.tr-h{display:flex;align-items:center;justify-content:space-between;height:24px}.tr-h small{color:var(--mut);font-size:12px}.tr-h .x{margin-right:-6px}
+.tr-card h3{margin:4px 0 6px;font-size:15px;font-weight:650}.tr-card p{margin:0;line-height:1.5}
+.tr-f{display:flex;gap:8px;margin-top:16px}
+body.touring #toasts{display:none}
+@media print{#tour{display:none}}
+:root[data-size=phone]{.tr-card{width:calc(100vw / var(--zf,1) - 16px)}.tr-f .btn{height:40px}.tr-h .x{width:40px;height:40px;margin:-4px -10px 0 0}}

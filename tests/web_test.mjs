@@ -72,7 +72,8 @@ async function open(url, context, { width = 1440, height = 900, before = '', wai
   };
   page.engine = expr => page.eval(expr, page.worker);
   page.loaded = () => waitFor(() => page.eval('typeof D !== "undefined" && !!D && document.querySelector("#main").childElementCount > 0 && !document.querySelector("#web-skel") && document.readyState === "complete"'), 'the app to load', 15000);
-  page.go = async (u, w = true) => { await page.eval('window.__old = true').catch(() => {}); await page.cdp('Page.navigate', { url: u }); if (w) { await waitFor(() => page.eval('!window.__old'), 'the navigation'); await page.loaded(); } };
+  // A new visit begins on the start screen: the tests go on to the project unless they ask for it (`home`).
+  page.go = async (u, w = true, home = false) => { await page.eval('window.__old = true').catch(() => {}); await page.cdp('Page.navigate', { url: u }); if (w) { await waitFor(() => page.eval('!window.__old'), 'the navigation'); await page.loaded(); if (!home) await page.eval('closeStart()'); } };
   page.reload = async () => { await page.eval('window.__old = true'); await page.cdp('Page.reload'); await waitFor(() => page.eval('!window.__old'), 'the reload'); await page.loaded(); };
   page.notice = () => page.eval('document.querySelector("#web-notices")?.innerText || ""');
   page.press = label => page.eval(`(() => { const b = [...document.querySelectorAll('#web-notices button, #dlg button, #ask button, #web-skel button')].find(b => b.textContent.trim() === ${JSON.stringify(label)}); if (!b) throw new Error('no button: ${label}'); b.click(); })()`);
@@ -90,6 +91,7 @@ async function open(url, context, { width = 1440, height = 900, before = '', wai
 }
 const app = home + 'app/';
 const edit = (p, name) => p.eval(`commit(m => { m.name = ${JSON.stringify(name)}; }, 'x')`);
+const settle = p => p.eval('chain.then(() => new Promise(r => setTimeout(r, 400)))'); // the change is made and kept
 const lastSaved = p => p.eval('(async () => { const s = __saved.at(-1), n = __saved.length; return s ? { name: s.name, text: await s.blob.text(), n } : null; })()');
 let page;
 async function test(name, fn) {
@@ -283,15 +285,36 @@ await test('/app/?sample and ?new open a project each, ?template shows it first'
   const p = await open(app + '?sample', await profile());
   await waitFor(() => p.eval('D.tasks.length === 11 && D.path === "Website Launch.plan" && location.search === ""'), 'the sample');
   await p.go(app + '?new'); await waitFor(() => p.eval('D.path === "New project.plan"'), 'a new project');
-  await p.go(app + '?template=nope'); await waitFor(() => p.eval('dlgKind === "new" && /no template called/.test(document.querySelector("#toasts").innerText) && document.querySelector("#np-template").value === ""'), 'an empty project to be offered');
+  await p.go(app + '?template=nope'); await waitFor(() => p.eval('dlgKind === "new" && /no template called/.test(document.querySelector("#toasts").innerText) && document.querySelector(".np-opt.on").id === "np-o-empty"'), 'an empty project to be offered');
   await p.go(app + '?template=thesis'); await waitFor(() => p.eval('dlgKind === "new" && !!document.querySelector(".tplrows") && !document.querySelector("#np-folder")'), 'the preview');
   await p.eval('act("np-create")'); await waitFor(() => p.eval('D.path === "Thesis or research.plan" && D.tasks.length > 20'), 'the thesis');
-  await p.eval('act("home")'); await waitFor(() => p.eval('document.querySelectorAll("#start .st-row").length >= 3 && /stay in this browser/.test(document.querySelector("#start footer").innerText)'), 'the projects of this browser');
+  await p.eval('act("home")'); await waitFor(() => p.eval('document.querySelectorAll("#start .st-card").length >= 3 && /stay in this browser/.test(document.querySelector("#start footer").innerText)'), 'the projects of this browser');
   await p.shot?.('web-start');
-  await p.eval('[...document.querySelectorAll("#start .st-row")].find(r => /Website Launch/.test(r.innerText)).click()'); await waitFor(() => p.eval('D.path === "Website Launch.plan" && !startOpen()'), 'the sample again');
+  await p.eval('[...document.querySelectorAll("#start .st-card")].find(r => /Website Launch/.test(r.innerText)).click()'); await waitFor(() => p.eval('D.path === "Website Launch.plan" && !startOpen()'), 'the sample again');
   await p.close();
 });
 
+await test('a new visit begins on the start screen; loading the page again goes back to where one was', async () => {
+  const who = await profile(), p = await open(null, who), start = 'startOpen() && document.querySelectorAll("#start .st-tpl").length === 8';
+  await p.go(app, true, true); await waitFor(() => p.eval(start), 'the start screen');
+  ok(await p.eval('!document.querySelector("#start .st-card") && !document.querySelector(".st-back") && !!document.querySelector(".st-first")'), 'the empty first project is not one of the person’s'); await p.shot('web-home');
+  await p.reload(); await waitFor(() => p.eval(start), 'still there');
+  await p.eval('act("start-close")'); await edit(p, 'Mine'); await settle(p); await p.reload(); await sleep(300); ok(await p.eval('!startOpen() && D.name === "Mine"'), 'the project, not the start screen');
+  await p.close(); const q = await open(null, who); await q.go(app, true, true); await waitFor(() => q.eval(start + ' && /Mine/.test(document.querySelector("#start .st-card")?.innerText)'), 'the next visit, with the project');
+  await q.close();
+});
+await test('the tour works in the browser and nothing of it is kept', async () => {
+  const p = await open(app, await profile()); await edit(p, 'Untouched'); await settle(p);
+  await p.eval('act("tour")'); await waitFor(() => p.eval('practice && D.name === "Website Launch" && !!document.querySelector(".tr-card")'), 'the tour');
+  await p.eval('document.querySelector("[data-tour=next]").click()'); await p.eval('document.querySelector("[data-tour=help]").click()');
+  await waitFor(() => p.eval('/used to finish/.test(document.querySelector("#tr-p").innerText)'), 'what changed'); await p.shot('web-tour');
+  await p.eval('document.querySelector("[data-tour=leave]").click()'); await waitFor(() => p.eval('!practice && D.name === "Untouched"'), 'the project again');
+  await p.reload(); ok(await p.eval('D.name === "Untouched" && !D.tasks.length'), 'as it was');
+  const kept = await p.eval('new Promise((res, rej) => { const q = indexedDB.open("rplan"); q.onerror = rej; q.onsuccess = () => { const db = q.result, all = [...db.objectStoreNames], x = db.transaction(all), out = []; for (const n of all) x.objectStore(n).getAllKeys().onsuccess = e => out.push(...e.target.result); x.oncomplete = () => { db.close(); res(out.join("\\n")); }; }; })');
+  ok(/Untouched|My project/.test(kept) && !/practice|Website/.test(kept), kept);
+  const list = await p.eval('fetch("/api/files").then(r => r.text())'); ok(!/practice|Website/.test(list), list);
+  await p.close();
+});
 await test('a link too long for chat apps offers the file instead', async () => {
   await page.eval(`commit(m => { m.name = 'Long'; for (let i = 0; i < 300; i++) m.tasks.push(newTask(5000 + i, 'Task ' + Math.random().toString(36) + Math.random().toString(36), { x: {}, lsplits: [] })); }, 'x')`);
   await page.eval('void act("web-link")'); await waitFor(() => page.eval('/This link is very long/.test(document.querySelector("#dlg").open && document.querySelector("#dlg").innerText)'), 'the warning');

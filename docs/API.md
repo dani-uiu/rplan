@@ -29,6 +29,10 @@ own history. `path` is still the project's and `scenario` says the name (`null` 
 scenario isn't there any more the answer is `410`. Requests about the folder (`/api/files`, `/api/open`,
 `/api/create`, `/api/scenarios`) ignore it.
 
+**The tour's plan.** `POST /api/start/practice?lang=en` writes a sample that is nobody's project and answers with it, like
+`/api/project`. With the header `X-Rplan-Practice: 1` (or `?practice=1` for downloads) a request reads and writes that plan. It is never listed.
+`POST /api/start/practice-end` deletes it, and after that the header gets `410`. Requests about the folder ignore it.
+
 **Units**, everywhere unless a field says otherwise:
 
 | What | Unit |

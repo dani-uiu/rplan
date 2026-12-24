@@ -130,8 +130,9 @@ function openDetails(id) {
 }
 function switchProject(url, body) {
   return enqueue(async () => {
+    quitTour();
     const j = await api('POST', url, body);
-    if (!j.ok) { if (!j.handled) toast(tr(j.error), 1); return false; }
+    if (!j.ok) { if (!D && !startOpen()) showStart(); if (!j.handled) toast(tr(j.error), 1); return false; } // it was the tour: back to Home
     undo = []; redo = []; sel = new Set(); primary = anchor = null; files = null;
     closeDialog(); accept(j); closeStart(); fit(); saved();
     toast(url.includes('create') ? T('Created “{0}”', j.name) : T('Opened “{0}”', j.name));
@@ -567,7 +568,7 @@ setInterval(async () => {
   if (!D || drag || ed || typing || $('dialog[open]')) return;
   try {
     const r = await api('GET', '/api/rev');
-    if (r.rev && r.rev !== D.rev) { await chain; const old = D.text; await load(); if (D.text !== old) { undo.push(old); render(); toast(T('Reloaded: the file changed on disk')); } }
+    if (r.rev && r.rev !== D.rev) { await chain; await reload(); }
   } catch (e) {}
 }, 1500);
 // Once every script has run, so views and commands of later files are there for the first drawing.

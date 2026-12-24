@@ -122,31 +122,6 @@ pub fn find_app_browser() -> Option<PathBuf> {
     c.into_iter().find(|p| p.is_file())
 }
 
-/// Where the Mac app keeps the name of the project it had open last.
-#[cfg(target_os = "macos")]
-fn last_file() -> PathBuf {
-    desktop::home().join("last-project")
-}
-
-/// Remembers `path` as the project to reopen when the Mac app is started from the Finder.
-pub fn remember_last(path: &str) {
-    #[cfg(target_os = "macos")]
-    if let Ok(abs) = std::fs::canonicalize(path) {
-        let _ = std::fs::create_dir_all(desktop::home());
-        let _ = std::fs::write(last_file(), abs.to_string_lossy().as_bytes());
-    }
-    #[cfg(not(target_os = "macos"))]
-    let _ = path;
-}
-
-/// The project the Mac app had open last, if it still exists.
-#[cfg(target_os = "macos")]
-pub fn last_project() -> Option<String> {
-    let p = std::fs::read_to_string(last_file()).ok()?;
-    let p = p.trim();
-    Path::new(p).is_file().then(|| p.to_string())
-}
-
 /// Opens the editor in its own window. Returns true if we can tell when it closes.
 fn open_window(url: &str, ctx: Arc<Ctx>) -> bool {
     let Some(browser) = find_app_browser() else {

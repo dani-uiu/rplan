@@ -19,7 +19,7 @@ const HOST = {
   files: { sub: () => esc(files?.dir || ''), foot: () => '', deleting: () => T('The file and its version history will move to the .rplan-trash folder, in the same location. You can recover them from there.') },
 };
 /** Saves an export on the person's computer: download('/api/export.xml'). Every export goes through here. */
-const download = url => HOST.download(scenario ? `${url}${url.includes('?') ? '&' : '?'}scenario=${encodeURIComponent(scenario.name)}` : url);
+const download = url => { const of = practice ? 'practice=1' : scenario ? 'scenario=' + encodeURIComponent(scenario.name) : ''; return HOST.download(of ? url + (url.includes('?') ? '&' : '?') + of : url); };
 
 /* ---------- language & formats ---------- */
 let LANG = store('lang') || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en');
@@ -234,13 +234,17 @@ const task = id => D.tasks.find(t => t.id === id);
 /* The scenario this tab is working in ({ name, path }, see scenarios.js), or null for the plan itself. Every request says
    which, so a change made in a scenario can't land in the plan. `headers: ASK_PLAN` asks about the plan from inside one. */
 let scenario = null;
-const planHeaders = () => scenario ? { 'X-Rplan-Scenario': encodeURIComponent(scenario.name) } : {}, ASK_PLAN = { 'X-Rplan-Scenario': '' };
+/** The tour works on a plan that isn't one of the person's projects (tour.js), and its requests say so. */
+let practice = false;
+const planHeaders = () => practice ? { 'X-Rplan-Practice': '1' } : scenario ? { 'X-Rplan-Scenario': encodeURIComponent(scenario.name) } : {}, ASK_PLAN = { 'X-Rplan-Scenario': '' };
 async function api(method, url, body, headers = {}) {
-  let r;
+  const was = practice; let r;
   try { r = await fetch(url, { method, body, headers: { 'X-Rplan-Token': TOKEN, ...(D && method !== 'GET' ? { 'X-Rplan-Rev': D.rev } : {}), ...planHeaders(), ...headers } }); }
   catch (e) { return { ok: false, error: T("Can't connect to rplan. Check that it is still running.") }; }
   let j; try { j = await r.json(); } catch (e) { j = { ok: false, error: T('Unexpected response ({0})', r.status) }; }
+  if (was !== practice) return { ok: false, handled: true, late: true }; // the tour began or ended meanwhile: this is about the other plan
   if (r.status === 409) { toast(tr(j.error), 1); await load(); j.handled = true; }
+  if (r.status === 410 && practice) { j.handled = true; quitTour(); await load(); }
   if (r.status === 410 && scenario && !('X-Rplan-Scenario' in headers)) { const save = url.startsWith('/api/save'); j.handled = true; await scenarioGone(save ? body : D?.text, save); }
   return j;
 }
@@ -261,10 +265,17 @@ async function load() {
   const j = await api('GET', '/api/project');
   if (!j.ok) return j.handled || toast(tr(j.error), 1);
   if (j.none) return showStart(); // no project yet
-  accept(j);
-  if (firstLoad && !dw) { firstLoad = false; return fit(); }
-  firstLoad = false; render();
+  const first = firstLoad; accept(j); firstLoad = false;
+  if (first && !dw) fit(); else render();
+  if (first && beginsHome()) showStart();
 }
+/** Reads it again because it may have changed elsewhere. That change can be undone like any other. */
+async function reload() {
+  const old = D.text, path = D.path; await load();
+  if (D.text !== old && D.path === path) { undo.push(old); render(); toast(T('Reloaded: the file changed on disk')); }
+}
+/** Waits until everything that is being saved has arrived. */
+async function allSaved() { for (let c; c !== chain;) { c = chain; await c; } }
 function model() {
   return {
     name: D.name, start: D.start, status: D.status, currency: D.currency, dayMinutes: D.dayMinutes, pool: D.pool,
@@ -362,7 +373,7 @@ function friendly(err, lines) { const m = /^line (\d+): ([\s\S]*)$/.exec(err || 
 function remember(text) { undo.push(text); if (undo.length > 300) undo.shift(); redo = []; }
 function enqueue(fn) { const p = chain.then(fn); chain = p.catch(() => {}); HOST.working(p); return p; }
 /** Changes the project: fn edits a copy of the model. `failed(message)` replaces the error message on screen. */
-function commit(fn, msg, failed) { return enqueue(() => doCommit(fn, msg, failed)); }
+function commit(fn, msg, failed) { const was = practice; return enqueue(() => was === practice && doCommit(fn, msg, failed)); }
 async function doCommit(fn, msg, failed = m => toast(m, 1)) {
   const m = model();
   let r;

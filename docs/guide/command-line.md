@@ -8,7 +8,7 @@
 
 | Command | What it does |
 |---|---|
-| `rplan app [<file>]` | Opens the app. Without a file, the start screen. |
+| `rplan app [<file>]` | Opens the app. Without a file, on Home: your projects and the templates. |
 | `rplan <file.plan>` | The same, shorter. |
 | `rplan ui [<file>] [--port 7878] [--no-open]` | The same editor in a browser tab, or only the local server. |
 | `rplan install`, `rplan uninstall` | Windows and Linux: add rplan to your programs and open `.plan` files with a double-click, or undo it. |

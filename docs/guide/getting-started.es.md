@@ -9,7 +9,11 @@ En unos diez minutos tendrás un plan con fechas que puedes explicar.
 - **En el navegador:** entra a [rplan.daniui.dev/app](https://rplan.daniui.dev/app/). No hay nada que instalar.
 - **En el escritorio:** [instálalo](../../README.es.md#instalación) y ábrelo desde tus programas, o escribe `rplan app`.
 
-La pantalla de inicio muestra tus proyectos recientes y ocho plantillas. Elige un proyecto vacío, escribe el nombre y la fecha de comienzo, y elige tu país si quieres sus días festivos (están Colombia, España, México, Reino Unido y Estados Unidos).
+rplan siempre abre en **Inicio**: tus proyectos, cada uno con una imagen pequeña de su plan, y ocho plantillas. La primera vez te ofrece un **recorrido** de dos minutos con un proyecto de ejemplo, en el que haces cambios de verdad y no se guarda nada. Puedes repetirlo cuando quieras.
+
+Elige **Nuevo proyecto**. A la izquierda están el proyecto vacío y las plantillas; al lado aparece completo el plan de la que elijas, antes de crear nada. Escribe el nombre y la fecha de comienzo, y elige tu país si quieres sus días festivos (están Colombia, España, México, Reino Unido y Estados Unidos).
+
+Desde un proyecto, el botón **Inicio**, arriba a la izquierda (o <kbd>G</kbd> <kbd>H</kbd>), te regresa. No se pierde nada: cada cambio ya está guardado.
 
 Si la interfaz está en inglés, cámbiala en el menú de ajustes, arriba a la derecha.
 

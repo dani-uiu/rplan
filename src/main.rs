@@ -158,11 +158,11 @@ fn tell(a: &[String], msg: &str) {
 }
 
 /// What to do when nothing was asked: help in a terminal; the app when someone double-clicked it.
-/// On a Mac (inside rplan.app) the last project comes back. Older macOS adds a `-psn_…` argument.
+/// Older macOS adds a `-psn_…` argument to what starts from the Finder.
 fn asked(a: Vec<String>) -> Vec<String> {
     #[cfg(target_os = "macos")]
     if a.iter().all(|x| x.starts_with("-psn_")) && env::current_exe().is_ok_and(|e| e.to_string_lossy().contains(".app/Contents/MacOS/")) {
-        return std::iter::once("app".to_string()).chain(host::last_project()).collect();
+        return vec!["app".into()];
     }
     // `rplan My.plan` (or a file dropped on the program) opens it in the app.
     if a.len() == 1 && a[0].to_ascii_lowercase().ends_with(".plan") {

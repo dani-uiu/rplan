@@ -44,6 +44,7 @@ function changes() {
   const r = reader(take(wasm.changes())), open = r.line(), list = [];
   while (r.more()) {
     const name = r.line(), at = +r.line(), n = +r.line();
+    if (name.startsWith('.practice/')) { if (n > 0) r.bytes(n); continue; } // the plan of the tour is never kept
     list.push(n < 0 ? { name, at: Date.now() * 1000, gone: true } : { name, at, text: dec.decode(r.bytes(n)) });
   }
   return { open, list };

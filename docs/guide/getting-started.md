@@ -9,7 +9,11 @@ In about ten minutes you will have a plan with dates you can explain.
 - **In the browser:** go to [rplan.daniui.dev/app](https://rplan.daniui.dev/app/). There is nothing to install.
 - **On the desktop:** [install it](../../README.md#install), then open it from your programs or type `rplan app`.
 
-The start screen shows your recent projects and eight templates. Choose **An empty project**, write a name and the start date, and pick your country if you want its public holidays (Colombia, Spain, Mexico, the UK and the US are included).
+rplan always opens on **Home**: your projects, each with a small picture of its plan, and eight templates. The first time it offers a two-minute **tour** with a sample project, where you make real changes and nothing is saved. You can take it again whenever you like.
+
+Choose **New project**. On the left are an empty project and the templates; the plan of the one you choose appears beside them, complete, before anything is created. Write a name and the start date, and pick your country if you want its public holidays (Colombia, Spain, Mexico, the UK and the US are included).
+
+From a project, the **Home** button at the top left (or <kbd>G</kbd> <kbd>H</kbd>) goes back. Nothing is lost: every change is already saved.
 
 ## 1. Write what has to be done
 

@@ -13,6 +13,8 @@ function scenarioIs(s) {
   else if (scenario?.name !== s?.name) { scStacks.set(scenario?.name || '', [undo, redo]); [undo, redo] = scStacks.get(s?.name || '') || [[], []]; retireUndo(); }
   scenario = s; scTab(s);
 }
+/** What can be undone in each one, to put it back after the tour. */
+const undoOfAll = () => [...scStacks], undoOfAllIs = l => { scStacks.clear(); for (const [k, v] of l) scStacks.set(k, v); };
 scStart = scTab(); if (scStart?.name) scenario = scStart;
 // Another project is open now (a different window changed it): its scenarios are others.
 registerDrawn(() => { const s = scStart; scStart = null; if (s?.name && s.path !== D.path) goScenario(null, true); document.title = HOST.title(); });

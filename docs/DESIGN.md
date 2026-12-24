@@ -82,7 +82,7 @@ button has an `aria-label` and a tooltip that includes its shortcut.
 ## Layout
 
 ```
-header   44  mark · project ▾ · views · ······ · search/command (Ctrl K) · problems · share · more
+header   44  mark · Home · project ▾ · views · ······ · search/command (Ctrl K) · problems · share · more
 toolbar  40  the current view's own tools, most used first; overflow goes into "More"
 facts    28  Finish Fri 15 Jan · 34 days · 22 % · $24,500 · 3 critical · Ana over-booked
 view         the chart, the board, …                                  | details panel (360)
@@ -114,7 +114,9 @@ and the Gantt shows names or bars with one tap between them. Targets are at leas
 | Team | to balance work | One lane per person; drag a task to another person or day. |
 | Reports | something to send | Every report opens with a written conclusion. |
 | Import | not to lose anything | Round trips are lossless. What cannot be represented is listed, never dropped in silence. |
-| Start | not to face a blank page | Recent files, templates, import, sample. |
+| Home | to go on, or to begin without facing a blank page | The first thing on every start, and one button away from any project. Projects and templates are cards with a real chart of their plan: names, bars, today. One row of projects, so that the templates are in sight. What one does (new, open, import, tour, sample) stays on the left. |
+| New project | to know what a template brings before choosing it | The templates are all in sight, not in a list to open; the chosen one is drawn whole, with names and months, beside the name and calendar. |
+| Tour | to learn by doing, once | Nine steps on the real interface with a sample that belongs to nobody. In three of them the person does it (types, drags, asks), and the text says what changed. "Do it for me" always works, Esc always leaves, and it is offered once. |
 
 ## Accessibility
 

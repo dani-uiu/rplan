@@ -346,7 +346,8 @@ pub fn run(url: &str, title: &str, on_close: impl Fn() + 'static, on_open: impl 
                 // One window, one project: the last file opened wins.
                 if let Some(f) = files.rfind(|f| f.to_ascii_lowercase().ends_with(".plan")) {
                     if on_open(f) {
-                        let _ = webview.load_url(&home);
+                        // The page may be on Home: this tells it to go to the file.
+                        let _ = webview.load_url(&format!("{home}?open"));
                     }
                     window.set_visible(true);
                     window.set_focus();

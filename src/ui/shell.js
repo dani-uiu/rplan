@@ -2,9 +2,10 @@
 /* rplan — the shell around the views: header, toolbar, facts, menus, dialogs, messages, theme and app zoom. */
 
 /* ---------- size ----------
-   App zoom changes how much fits without changing the window, so the layout follows the page
-   width (vw) and not media queries: :root[data-size] is phone (< 700), tablet (< 1100) or desktop. */
-const vw = () => document.documentElement.clientWidth, vh = () => document.documentElement.clientHeight;
+   App zoom changes how much fits without changing the window (the browser's own numbers don't count it), so the
+   layout follows the page width (vw) and not media queries: :root[data-size] is phone (< 700), tablet (< 1100) or desktop. */
+const pageSize = (own, win) => { const r = document.documentElement, z = +r.style.zoom || 1; return z === 1 ? r[own] : window[win] / z; };
+const vw = () => pageSize('clientWidth', 'innerWidth'), vh = () => pageSize('clientHeight', 'innerHeight');
 const isPhone = () => vw() < 700;
 function applySize() { document.documentElement.dataset.size = isPhone() ? 'phone' : vw() < 1100 ? 'tablet' : 'desktop'; }
 
@@ -69,6 +70,8 @@ let hiddenViews = [], hiddenTools = [], fitted = '';
 function renderShell(def) {
   applySize();
   const phone = isPhone(), views = viewList(), iss = issues(), bad = iss.filter(i => i.sev >= 2).length, watch = iss.filter(i => i.sev >= 1).length;
+  setHtml($('#home'), `${ic('home')}<span class="lbl">${T('Home')}</span>`); $('#home').hidden = !!window.RPLAN_WEB?.preview;
+  $('#home').setAttribute('aria-label', T('Home')); $('#home').dataset.hint = T('Home: your projects and templates'); $('#home').dataset.keys = keyLabel('G H');
   setHtml($('#project'), `<b>${esc(D.name)}</b>${ic('chev-down', 'caret')}`);
   $('#project').setAttribute('aria-label', T('Project: {0}', D.name));
   $('#tabs').setAttribute('aria-label', T('Views')); $('#vbar').setAttribute('aria-label', T('Views'));
@@ -96,8 +99,8 @@ function renderShell(def) {
   bar.setAttribute('aria-label', T('{0} tools', def.label()));
   if (setHtml(bar, (def.toolbar ? def.toolbar() : tbUndo()) + `<button class="btn tb icon tb-more" data-menu="tools" aria-haspopup="menu" aria-label="${T('More tools')}" data-hint="${T('More tools')}">${ic('more')}</button>`) | resized) hiddenTools = fitRow(bar, bar.lastElementChild, more);
   renderFacts();
-  setHtml($('#fpath'), `${ic('report')}<span>${esc((D.path || '').split(/[\\/]/).pop())}</span>`); $('#fpath').dataset.hint = D.path;
-  setHtml($('#saved'), HOST.saved());
+  setHtml($('#fpath'), practice ? '' : `${ic('report')}<span>${esc((D.path || '').split(/[\\/]/).pop())}</span>`); $('#fpath').dataset.hint = practice ? '' : D.path;
+  setHtml($('#saved'), practice ? `${ic('hand')}${T('Sample project of the tour: nothing is saved')}` : HOST.saved());
   const z = $('.zoomctl'); z.dataset.hint = T('App zoom'); z.dataset.keys = `${keyLabel('Ctrl++')} / ${keyLabel('Ctrl+-')} / ${keyLabel('Ctrl+0')}`;
   $('[data-act="uiz-out"]').setAttribute('aria-label', T('Make the app smaller')); $('[data-act="uiz-in"]').setAttribute('aria-label', T('Make the app larger')); $('#uiz').setAttribute('aria-label', T('App zoom'));
   refreshMenu();

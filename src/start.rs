@@ -6,7 +6,7 @@
 use crate::calendar::*;
 use crate::model::*;
 use crate::report::finish_day;
-use crate::schedule::{schedule, update_progress};
+use crate::schedule::{schedule, update_progress, Schedule};
 use crate::server::{js, load, parse_resolved, project_json, reply, safe_file_name, save_noted, stale, Ctx, Req, Resp};
 use crate::store::{self, dir_of};
 use std::path::{Path, PathBuf};
@@ -116,6 +116,20 @@ impl New {
     }
 }
 
+/// The rows of a small chart: [name, level, first day, last day, 0 task | 1 phase | 2 milestone, critical], in days
+/// from the start. Of a long plan, at most `most`: its first levels, in the order of the plan.
+fn outline(p: &Project, s: &Schedule, most: usize) -> Vec<String> {
+    let mut shown: Vec<usize> = (0..p.tasks.len()).filter(|i| !p.tasks[*i].inactive).collect();
+    shown.sort_by_key(|i| (p.tasks[*i].level, *i));
+    shown.truncate(most);
+    shown.sort_unstable();
+    shown
+        .into_iter()
+        .map(|i| (&p.tasks[i], &s.tasks[i]))
+        .map(|(t, x)| format!("[{},{},{},{},{},{}]", js(&t.name), t.level, x.es.div_euclid(DAY) - p.start, finish_day(x) - p.start, if x.summary { 1 } else if x.dur == 0 { 2 } else { 0 }, x.crit))
+        .collect()
+}
+
 /// How each template turns out with this start and calendar, for the small charts.
 fn plans(req: &Req, ctx: &Ctx) -> Result<String, String> {
     let mut new = New::from(req)?;
@@ -127,12 +141,7 @@ fn plans(req: &Req, ctx: &Ctx) -> Result<String, String> {
         let (name, about, _) = template(id, new.es)?;
         let p = new.build(Some(id), "")?;
         let s = schedule(&p)?;
-        let rows: Vec<String> = p
-            .tasks
-            .iter()
-            .zip(&s.tasks)
-            .map(|(t, x)| format!("[{},{},{},{},{},{}]", js(&t.name), t.level, x.es.div_euclid(DAY) - p.start, finish_day(x) - p.start, if x.summary { 1 } else if x.dur == 0 { 2 } else { 0 }, x.crit))
-            .collect();
+        let rows = outline(&p, &s, usize::MAX);
         out.push(format!(
             r#"{{"id":"{id}","name":{},"about":{},"finish":"{}","people":[{}],"rows":[{}]}}"#,
             js(&name),
@@ -190,6 +199,46 @@ pub fn sample(today: i64, es: bool) -> Result<Project, String> {
         }
     }
     Ok(p)
+}
+
+/// The plan of the tour: the sample, away from the projects of whoever takes it. It is never listed or kept.
+fn practice_folder(port: u16) -> PathBuf {
+    #[cfg(target_arch = "wasm32")]
+    return PathBuf::from(format!(".practice/{port}"));
+    #[cfg(not(target_arch = "wasm32"))]
+    crate::desktop::home().join("practice").join(port.to_string())
+}
+
+pub fn practice_file(port: u16) -> String {
+    practice_folder(port).join("practice.plan").to_string_lossy().to_string()
+}
+
+fn practice(req: &Req, ctx: &Ctx) -> Result<String, String> {
+    end_practice(ctx);
+    // Tours that ended with the browser's tab left theirs behind.
+    #[cfg(not(target_arch = "wasm32"))]
+    for old in std::fs::read_dir(crate::desktop::home().join("practice")).into_iter().flatten().flatten() {
+        let age = old.metadata().and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok());
+        if age.is_some_and(|a| a.as_secs() > 86_400) {
+            let _ = std::fs::remove_dir_all(old.path());
+        }
+    }
+    let file = practice_file(ctx.port);
+    let p = sample(crate::today(), req.param("lang").is_some_and(|l| l == "es"))?;
+    save_noted(&file, &p, "New project", false)?;
+    project_json(&p, &file)
+}
+
+/// The plan of the tour and the history of what was tried in it.
+fn end_practice(ctx: &Ctx) {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let file = practice_file(ctx.port);
+        let _ = store::remove(crate::history::history_file(&file));
+        let _ = store::remove(&file);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    let _ = std::fs::remove_dir_all(practice_folder(ctx.port));
 }
 
 /// A folder someone chose, or the one of the open project.
@@ -257,14 +306,16 @@ pub(crate) fn card(path: &str, name: &str, at: u64) -> String {
                 let base = p.tasks.iter().filter_map(|t| t.baseline()).map(|b| b.finish).max();
                 let slip = base.map_or(0, |b| p.calendar().map_or(0, |c| c.work_between(b, s.finish)) / p.day_minutes.max(1));
                 format!(
-                    r#""title":{},"tasks":{},"done":{},"late":{},"slip":{slip},"progress":{},"start":"{}","finish":"{}""#,
+                    r#""title":{},"tasks":{},"done":{},"late":{},"slip":{slip},"progress":{},"start":"{}","finish":"{}","span":{},"rows":[{}]"#,
                     js(&p.name),
                     work.len(),
                     work.iter().filter(|(_, x)| x.done).count(),
                     work.iter().filter(|(_, x)| x.late).count(),
                     s.progress.round(),
                     fmt_date(p.start),
-                    fmt_date((s.finish - 1).div_euclid(DAY).max(p.start))
+                    fmt_date((s.finish - 1).div_euclid(DAY).max(p.start)),
+                    (s.finish - 1).div_euclid(DAY) - p.start + 1,
+                    outline(&p, &s, 40).join(",")
                 )
             }
         }
@@ -293,6 +344,11 @@ pub fn route(req: &Req, ctx: &Ctx) -> Option<Resp> {
         ("GET", "recent") => Resp::json(200, format!(r#"{{"ok":true,"recent":[{}]}}"#, recent(ctx).iter().map(|(p, n, at)| card(p, n, *at)).collect::<Vec<_>>().join(","))),
         ("GET", "plans") => reply(plans(req, ctx)),
         ("POST", "create") => reply(create(req, ctx)),
+        ("POST", "practice") => reply(practice(req, ctx)),
+        ("POST", "practice-end") => {
+            end_practice(ctx);
+            Resp::json(200, r#"{"ok":true}"#.into())
+        }
         ("POST", "fill") => match stale(req, &ctx.path()) {
             Some(r) => r,
             None => reply(fill(req, ctx)),
@@ -370,6 +426,42 @@ mod tests {
         for (q, name) in [("", " "), ("template=nope", "X"), ("folder=relative/here", "X"), ("country=ZZ", "X"), ("days=Mon&hours=off", "X"), ("start=2027-02-30", "X")] {
             assert_eq!(ask(&c, "POST", "create", q, name).0, 400, "{q}");
         }
+    }
+
+    #[test]
+    fn the_tour_has_a_plan_of_its_own_that_leaves_nothing_behind() {
+        let (c, d) = ctx();
+        let port = 7000 + std::process::id() as u16 % 900;
+        let c = Ctx::new(&c.path(), port, "t".into());
+        let before = std::fs::read_to_string(d.join("Open.plan")).unwrap();
+        let (code, j) = ask(&c, "POST", "practice", "lang=es", "");
+        assert_eq!(code, 200, "{j}");
+        assert!(j.contains("Lanzamiento del sitio web"));
+        let on_it = |method: &str, path: &str, body: &str| {
+            let r = crate::server::answer(&Req { method: method.into(), path: path.into(), query: String::new(), headers: vec![("X-Rplan-Practice".into(), "1".into())], body: body.as_bytes().to_vec() }, &c);
+            (r.code, String::from_utf8_lossy(&r.body).to_string())
+        };
+        let (code, j) = on_it("POST", "/api/save", "project Mine\nstart 2027-02-01\ntask 1 | Try | 3d\n");
+        assert!(code == 200 && j.contains(r#""name":"Mine""#), "{j}");
+        assert!(on_it("GET", "/api/project", "").1.contains("Try"));
+        assert_eq!(std::fs::read_to_string(d.join("Open.plan")).unwrap(), before, "the open project isn't touched");
+        assert!(c.path().ends_with("Open.plan"), "and it is still the open one");
+        assert_eq!(ask(&c, "POST", "practice-end", "", "").0, 200);
+        assert!(!practice_folder(port).exists());
+        assert_eq!(on_it("GET", "/api/project", "").0, 410);
+        std::fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn the_chart_of_a_long_plan_keeps_its_first_levels() {
+        let text: String = (0..30).map(|i| format!("task {} | Phase {i} | 1d\n  task {} | Part {i} | 2d\n", i * 2 + 1, i * 2 + 2)).collect();
+        let p = Project::parse(&format!("project Long\nstart 2027-02-01\n{text}")).unwrap();
+        let s = schedule(&p).unwrap();
+        let rows = outline(&p, &s, 40);
+        assert_eq!(rows.len(), 40);
+        assert_eq!(rows.iter().filter(|r| r.starts_with(r#"["Phase"#)).count(), 30, "every phase, and the first parts");
+        assert!(rows[0].starts_with(r#"["Phase 0",0,0,1,1,"#) && rows[1].starts_with(r#"["Part 0",1,0,1,0,"#), "{rows:?}");
+        assert_eq!(outline(&p, &s, usize::MAX).len(), 60);
     }
 
     #[test]

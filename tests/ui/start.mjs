@@ -19,13 +19,13 @@ export default async t => {
     ok((await text('#start footer')).includes(folder), await text('#start footer'));
     ok(await js('document.querySelectorAll("#start .st-tpl").length') === 8, 'eight templates');
     ok(/The projects you open will appear here/.test(await text('#start')), 'nothing recent yet');
-    ok(await js('document.activeElement.matches(".st-new")'), 'ready for Enter');
+    ok(await js('document.activeElement.matches(".st-new")'), 'ready for Enter'); ok(await js('[...document.querySelectorAll("#start .st-tpl")].every(b => b.querySelectorAll(".stamp>span").length > 3 && b.querySelectorAll(".stamp b:not(.p)").length > 8)'), 'each with a picture of its plan');
     await shot('start-first');
     await key('n', 'KeyN', 78); await key('Escape', 'Escape', 27); await key('Delete', 'Delete', 46);
     ok(await js('startOpen() && !document.querySelector("dialog[open]")'), 'keys of the chart do nothing here');
     await click('#start [data-act="lang:es"]');
     await waitFor(async () => /Lanzamiento de un sitio web/.test(await text('#start')), 'the templates in Spanish');
-    ok(/Proyectos recientes/.test(await text('#start')) && await js('document.documentElement.lang') === 'es', 'and the rest');
+    ok(/Tus proyectos/.test(await text('#start')) && await js('document.documentElement.lang') === 'es', 'and the rest');
     await waitFor(() => /lang=es/.test(read(path.join(home, 'settings'))), 'the computer to remember it');
     await click('#start [data-act="lang:en"]'); await waitFor(async () => /Website launch/.test(await text('#start')), 'English again');
   });
@@ -36,6 +36,7 @@ export default async t => {
     const start = await js('document.querySelector("#np-start").value'), today = await js('localDate()');
     ok(start > today && ![0, 6].includes(new Date(start + 'T12:00').getDay()), 'the next working day: ' + start);
     await waitFor(() => js('document.querySelectorAll("#np-country option").length === 6'), 'the countries');
+    ok(await js('document.querySelectorAll(".np-opt").length === 9 && document.querySelector(".np-opt.on").innerText.startsWith("Home renovation") && !!document.querySelector(".tplrows .when u")'), 'all of them in sight, the chosen one marked, with its months');
     await shot('start-new');
     const finish = () => text('.tplhead b'), was = await finish();
     await set('#np-start', '2027-03-01'); await waitFor(async () => (await finish()) !== was, 'the finish to follow the start');
@@ -71,13 +72,23 @@ export default async t => {
     ok(/Starts Mon/.test(await row('Library')), await row('Library')); ok(/Finished/.test(await row('Done')), await row('Done'));
     ok(/can’t be read/.test(await row('Broken')), await row('Broken')); ok(/isn’t there/.test(await row('Garden')), await row('Garden')); ok(/open now/.test(await row('Website Launch')), 'the open one');
     await shot('start-recent');
+    ok(await js('[...document.querySelectorAll("#start .st-list li")].filter(l => /Bridge|Library/.test(l.innerText)).every(l => l.querySelectorAll(".stamp>span").length > 0)'), 'with a picture of their plan');
+    const shown = () => js('[...document.querySelectorAll("#start .st-list li")].filter(l => l.offsetParent).length'), total = await js('document.querySelectorAll("#start .st-list li").length');
+    ok(await shown() < total && await shown() >= 3, 'one row of them'); await click('[data-act="start-all"]'); ok(await shown() === total && /Show fewer/.test(await text('[data-act="start-all"]')), 'all of them'); await click('[data-act="start-all"]');
     await js(`[...document.querySelectorAll('#start .st-list li')].find(l => l.innerText.includes('Garden')).querySelector('.x').click()`);
     await waitFor(async () => !(await row('Garden')), 'it to go'); ok(!read(path.join(home, 'recent')).includes('Garden'), 'for good');
     await key('Escape', 'Escape', 27); ok(await js('!startOpen() && D.name === "Website Launch"'), 'Esc goes back to the project');
     ok(await js('(() => { const was = LANG; LANG = "es"; Object.defineProperty(navigator, "languages", { value: ["es"], configurable: true }); const l = countriesHere([{ code: "CO", name: "" }, { code: "US", name: "" }, { code: "MX", name: "" }]); LANG = was; delete navigator.languages; return l.map(c => c.name).join(); })()') === 'México,Colombia,Estados Unidos', 'Mexico first when Spanish does not say where, and the names in Spanish');
-    await js('showStart()'); await filled(); await js(`[...document.querySelectorAll('#start .st-row')].find(l => l.innerText.includes('Library')).click()`);
+    await js('showStart()'); await filled(); await js(`[...document.querySelectorAll('#start .st-card')].find(l => l.innerText.includes('Library')).click()`);
     await waitFor(() => js('D.name.startsWith("Library") && !startOpen()'), 'the project from another folder');
     await js('commit(m => { m.name = "Library"; })'); ok(read(path.join(old, 'Library.plan')).startsWith('project Library\n'), 'edited where it is');
+  });
+  await test('the Home button goes to the start screen and back, also from inside the page', async () => {
+    ok(await js('document.querySelector("#home").innerText.trim() === "Home" && document.querySelector("#home").getBoundingClientRect().right <= document.querySelector("#project").getBoundingClientRect().left'), 'beside the name of the project');
+    await click('#home'); await filled(); ok(/Back to “Library”/.test(await text('.st-back')), 'the way back has a name'); ok(await js('document.activeElement.matches("#start .st-card")'), 'Enter goes on with the last project');
+    await t.cdp('Page.reload'); await waitFor(() => js('typeof startOpen === "function" && startOpen() && !!D'), 'the start screen after loading the page again'); await filled();
+    await click('.st-back'); ok(await js('!startOpen() && D.name === "Library"'), 'back'); await t.cdp('Page.reload'); await sleep(200); await waitFor(() => js('typeof startOpen === "function" && !!D'), 'the page'); ok(await js('!startOpen()'), 'and there it stays');
+    await size(390, 844); await waitFor(() => js('document.querySelector("#home").offsetWidth >= 40 && getComputedStyle(document.querySelector("#home .lbl")).display === "none"'), 'an icon on the phone'); await size(1500, 950);
   });
   await test('without the system’s dialogs, addresses can be typed: open and save as', async () => {
     await js('act("open")'); await waitFor(() => js('!!document.querySelector("#open-path") && !!document.querySelector("#dlg .fileit")'), 'the field and the list');
@@ -103,8 +114,9 @@ export default async t => {
     await go(t.url); await fresh({ text: 'project Shed\nstart 2027-05-03\nweek Sat 08:00-12:00\ntask 1 | X | 1d\n' });
     await js('commit(m => { m.tasks = []; })'); await waitFor(() => js('!!document.querySelector("[data-act=start-template]")'), 'the welcome');
     await click('[data-act="start-template"]'); await waitFor(() => js('dlgKind === "new" && !!document.querySelector(".tplrows")'), 'the templates');
-    ok(await js('!document.querySelector("#np-name") && document.querySelector("#np-template").options.length === 8'), 'only which one');
-    await js('(() => { const s = document.querySelector("#np-template"); s.value = "onboarding"; s.dispatchEvent(new Event("input", { bubbles: true })); })()'); await shot('start-fill');
+    ok(await js('!document.querySelector("#np-name") && document.querySelectorAll(".np-opt").length === 8'), 'only which one');
+    await js('document.querySelector(".np-opt").focus()'); await key('ArrowDown', 'ArrowDown', 40); ok(await js('document.activeElement === document.querySelectorAll(".np-opt")[1] && document.activeElement.getAttribute("aria-checked") === "true"'), 'the arrows go through them');
+    await key('ArrowUp', 'ArrowUp', 38); await key('ArrowUp', 'ArrowUp', 38); ok(await js('document.activeElement === [...document.querySelectorAll(".np-opt")].at(-1) && document.activeElement.getBoundingClientRect().bottom <= document.querySelector(".np-pick").getBoundingClientRect().bottom + 1'), 'round to the last one, in sight'); await shot('start-fill');
     await click('[data-act="np-create"]'); await waitFor(() => js('D.tasks.length > 20'), 'the tasks');
     ok(t.file().startsWith('project Shed\nstart 2027-05-03\n') && /week Sat 08:00-12:00/.test(t.file()) && /Before day one/.test(t.file()), t.file().slice(0, 300));
     await js('doUndo()'); await waitFor(() => js('D.tasks.length === 0'), 'undo');
@@ -131,7 +143,7 @@ export default async t => {
     }
     await js('document.querySelector("#start").scrollTop = 1100'); await shot('start-phone-more');
     await js('act("template:move")'); await waitFor(() => js('!!document.querySelector(".tplrows")'), 'the preview'); await sleep(200); await shot('start-phone-new');
-    ok(await js('[...document.querySelectorAll("#dlg button, #dlg input, #dlg select")].filter(e => e.offsetParent).every(e => e.getBoundingClientRect().right <= 390)'), 'everything fits');
+    ok(await js('[...document.querySelectorAll("#dlg button:not(.np-opt), #dlg input, #dlg select, .np-pick")].filter(e => e.offsetParent).every(e => e.getBoundingClientRect().right <= 390)'), 'everything fits');
     await js('closeDialog(); act("lang:en")'); await size(1500, 950); await go(t.url); other.process.kill();
   });
 };

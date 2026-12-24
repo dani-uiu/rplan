@@ -133,7 +133,7 @@ Press the letters one after the other.
 | <kbd>G</kbd> <kbd>O</kbd> | Overview |
 | <kbd>G</kbd> <kbd>B</kbd> | Board. <kbd>N</kbd> adds a card |
 | <kbd>G</kbd> <kbd>C</kbd> | Calendar. <kbd>N</kbd> adds a task on the chosen day; <kbd>Page Up</kbd> and <kbd>Page Down</kbd> go back and forward |
-| <kbd>G</kbd> <kbd>H</kbd> | Start screen |
+| <kbd>G</kbd> <kbd>H</kbd> | Home: your projects and templates |
 
 ### People
 

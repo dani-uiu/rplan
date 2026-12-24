@@ -1,6 +1,9 @@
 /* rplan — header, toolbar, facts, status bar and the bar of views on a phone. */
 .top{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
 .mark{width:24px;height:24px;flex:none}.mark svg{display:block;width:100%;height:100%}
+#home{display:flex;align-items:center;gap:6px;border:0;background:transparent;height:30px;padding:0 8px;border-radius:var(--r2);color:var(--mut);font-weight:550;flex:none}
+#home:hover{background:var(--panel3);color:var(--fg)}#home[hidden]{display:none}
+:root[data-size=tablet] #home .lbl{display:none}
 #project{display:flex;align-items:center;gap:6px;border:0;background:transparent;height:30px;padding:0 8px;border-radius:var(--r2);max-width:260px;min-width:60px;flex:0 1 auto;font-size:14px}
 #project b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #project:hover,#project[aria-expanded=true]{background:var(--panel3)}
@@ -60,6 +63,7 @@ main{flex:1;min-width:0;position:relative;overflow:hidden}
 :root[data-size=phone]{
   .top{height:48px;padding:0 4px 0 8px;gap:4px}
   .top .tabs,.mark,#find .lbl,#find .keys{display:none}
+  #home{width:40px;height:40px;padding:0;justify-content:center;color:var(--fg)}#home .lbl{display:none}
   #project{flex:1 1 0;height:40px;max-width:none}#project .caret{flex:none}
   #find{width:40px;min-width:40px;height:40px;flex:none;justify-content:center;border:0;background:transparent;color:var(--fg);padding:0}
   .tools{gap:0}.top .share{border:0;width:40px;padding:0}.top .share .lbl{display:none}

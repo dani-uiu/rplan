@@ -53,12 +53,12 @@
     if (typeof url !== 'string' || !url.startsWith('/api/')) return realFetch(url, o);
     if (url === '/api/ping') return new Response('{"ok":true}');
     if (web.failed) return json(503, { ok: false, error: web.say('rplan couldn’t start') });
-    const method = o.method || 'GET', headers = { ...o.headers }, edits = method !== 'GET' && !url.startsWith('/api/web/') && url !== '/api/open';
+    const method = o.method || 'GET', headers = { ...o.headers }, edits = method !== 'GET' && !url.startsWith('/api/web/') && url !== '/api/open' && !headers['X-Rplan-Practice'] && !url.startsWith('/api/start/practice');
     // Texts are encoded without waiting: an edit made while the page closes has to leave right now.
     const bytes = typeof o.body === 'string' ? new TextEncoder().encode(o.body) : await toBytes(o.body);
     // An edit made inside a scenario has to come back to it, not to the plan.
     const inside = decodeURIComponent(headers['X-Rplan-Scenario'] || ''), file = inside ? `.rplan-scenarios/${web.current}/${inside}.plan` : web.current;
-    const edit = url.startsWith('/api/save') && typeof o.body === 'string' && !web.preview ? { path: file, base: headers['X-Rplan-Rev'], text: o.body } : null;
+    const edit = url.startsWith('/api/save') && typeof o.body === 'string' && !web.preview && !headers['X-Rplan-Practice'] ? { path: file, base: headers['X-Rplan-Rev'], text: o.body } : null;
     const r = await ask({ method, url, headers, edit }, bytes);
     if (r.current != null) opened(r.current);
     if (r.stopped) return json(500, { ok: false, error: web.say('Something went wrong inside rplan, so that change wasn’t made. Everything before it is safe.') });
@@ -117,6 +117,7 @@
     let plan = null;
     if (web.preview) try { plan = await web.planFrom(hash); } catch (e) { return fail('link'); }
     let open = null; try { open = sessionStorage.getItem('rplan.open'); } catch (e) {}
+    web.fresh = open == null; // a new visit, not a page loaded again
     engine.postMessage({ type: 'start', open, rescue, plan, name: document.documentElement.lang === 'es' ? 'Mi proyecto.plan' : '' });
     try {
       const r = await realFetch('/app/rplan.wasm');

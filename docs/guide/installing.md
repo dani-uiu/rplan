@@ -31,7 +31,7 @@ rplan install       # your programs menu, and .plan files open with a double-cli
 rplan uninstall     # takes away exactly that
 ```
 
-It is only for your user and needs no administrator rights. The start screen offers it too, until you say no. If another program already opens `.plan` files, it keeps doing so and rplan is added to "Open with". Uninstalling never touches your projects; your settings stay in `%LOCALAPPDATA%\rplan` (Linux: `~/.local/share/rplan`), a folder you can delete.
+It is only for your user and needs no administrator rights. Home offers it too, until you say no. If another program already opens `.plan` files, it keeps doing so and rplan is added to "Open with". Uninstalling never touches your projects; your settings stay in `%LOCALAPPDATA%\rplan` (Linux: `~/.local/share/rplan`), a folder you can delete.
 
 On Linux it uses `~/.local/bin` and `~/.local/share`. On a Mac there is nothing to run: the app already does all this.
 
@@ -39,4 +39,4 @@ On Linux it uses `~/.local/bin` and `~/.local/share`. On a Mac there is nothing 
 
 The app is signed only by its builder (it isn't notarized by Apple), so macOS stops a downloaded copy the first time. Right-click rplan and choose **Open**, or go to **System Settings ▸ Privacy & Security ▸ Open Anyway**. A copy you built yourself opens directly.
 
-From the Dock or Launchpad it reopens your last project; the first time, you get the start screen. For the command line, `sudo ln -sf /Applications/rplan.app/Contents/MacOS/rplan /usr/local/bin/rplan`.
+From the Dock or Launchpad it opens on Home, with your recent projects. For the command line, `sudo ln -sf /Applications/rplan.app/Contents/MacOS/rplan /usr/local/bin/rplan`.

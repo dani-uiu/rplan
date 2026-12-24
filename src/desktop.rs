@@ -73,7 +73,7 @@ unsafe fn taken(p: windows::core::PWSTR) -> String {
 // ---------- settings ----------
 
 /// What is remembered between runs. The page can only set these.
-const SETTINGS: [&str; 9] = ["lang", "theme", "days", "hours", "country", "folder", "offer", "started", "style"];
+const SETTINGS: [&str; 10] = ["lang", "theme", "days", "hours", "country", "folder", "offer", "started", "style", "tour"];
 
 fn settings_in(dir: &Path) -> BTreeMap<String, String> {
     let t = store::read(dir.join("settings")).unwrap_or_default();
@@ -154,7 +154,6 @@ pub fn opened(path: &str) {
         let title = store::head(path, 40).iter().find_map(|l| l.trim().strip_prefix("project ").map(|n| n.trim().to_string())).unwrap_or_default();
         let _ = remember(&home(), &full(path), &title, clock::now_us() / 1000);
     }
-    crate::host::remember_last(path);
     announce(path);
 }
 

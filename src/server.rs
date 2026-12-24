@@ -32,6 +32,7 @@ const ASSETS: &[(&str, &str, &str)] = &[
     ("/ui/people.css", "text/css; charset=utf-8", include_str!("ui/people.css")),
     ("/ui/panels.css", "text/css; charset=utf-8", include_str!("ui/panels.css")),
     ("/ui/start.css", "text/css; charset=utf-8", include_str!("ui/start.css")),
+    ("/ui/tour.css", "text/css; charset=utf-8", include_str!("ui/tour.css")),
     ("/ui/import.css", "text/css; charset=utf-8", include_str!("ui/import.css")),
     ("/ui/reports.css", "text/css; charset=utf-8", include_str!("ui/reports.css")),
     ("/ui/print.css", "text/css; charset=utf-8", include_str!("ui/print.css")),
@@ -53,6 +54,7 @@ const ASSETS: &[(&str, &str, &str)] = &[
     ("/ui/files.js", "text/javascript; charset=utf-8", include_str!("ui/files.js")),
     ("/ui/move.js", "text/javascript; charset=utf-8", include_str!("ui/move.js")),
     ("/ui/start.js", "text/javascript; charset=utf-8", include_str!("ui/start.js")),
+    ("/ui/tour.js", "text/javascript; charset=utf-8", include_str!("ui/tour.js")),
     ("/ui/overview.js", "text/javascript; charset=utf-8", include_str!("ui/overview.js")),
     ("/ui/insights.js", "text/javascript; charset=utf-8", include_str!("ui/insights.js")),
     ("/ui/risk.js", "text/javascript; charset=utf-8", include_str!("ui/risk.js")),
@@ -631,6 +633,14 @@ pub fn mutate(req: &Req, path: &str, f: impl Fn(&mut Project) -> Result<String, 
 /// Answers a request about the project (everything under `/api/`), already checked.
 pub fn answer(req: &Req, ctx: &Ctx) -> Resp {
     let _guard = ctx.lock.lock().unwrap_or_else(|e| e.into_inner());
+    // The tour: the same requests, on a plan that belongs to nobody. What opens or makes a project stays with the project.
+    if (req.header("X-Rplan-Practice").is_some() || req.param("practice").is_some()) && !["/api/files", "/api/open", "/api/create", "/api/start/", "/api/desktop"].iter().any(|p| req.path.starts_with(p)) {
+        let file = crate::start::practice_file(ctx.port);
+        if !store::is_file(&file) {
+            return Resp::err(410, "the practice project isn't there any more");
+        }
+        return respond(req, &Ctx::new(&file, ctx.port, String::new()));
+    }
     // Working inside a scenario: the same requests, on its file. Requests about the folder stay with the project.
     let name = req.header("X-Rplan-Scenario").map(url_decode).or_else(|| req.param("scenario")).filter(|n| !n.is_empty());
     let folder = ["/api/files", "/api/open", "/api/create", "/api/scenarios"].iter().any(|p| req.path.starts_with(p)) || req.param("as").as_deref() == Some("new");

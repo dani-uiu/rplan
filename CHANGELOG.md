@@ -8,9 +8,20 @@ What changes in rplan for the people who use it. The format follows [Keep a Chan
 
 - **rplan is now source-available** instead of open source. The web version stays complete and free, and you can still build the desktop app for yourself or your work. Ready-made installers will be sold. Copies of 0.2.1 and earlier keep MIT or Apache-2.0. [The terms](LICENSE).
 
+### Added
+
+- **Home**, the first thing you see every time you open rplan: your projects as cards with a picture of their plan, the templates, and what you can do. On a Mac and in the browser too, where the last project used to come back by itself. Opening a `.plan` file still goes straight to it.
+- **A Home button** beside the project's name, and `G` `H`, to go back at any moment.
+- **A two-minute tour** of the app with a sample project. You change a duration, drag a bar and ask why a date is what it is, and nothing is saved. It is offered the first time and is always on Home.
+
+### Changed
+
+- **New project** shows all the templates at once, and beside them the whole plan of the one you choose, with names and months. They used to be a list to open, seen only after choosing.
+
 ### Fixed
 
 - **Right click in the app's window**: where rplan has no menu of its own, the web view's (Back, Reload, Save as…) no longer comes up. Text fields and selected text keep theirs, to cut, copy and paste.
+- **App zoom** above 100%: the header, the menus and the chart are laid out for the space there really is, so nothing is left outside the window.
 
 ## 0.2.1 - 2026-12-24
 

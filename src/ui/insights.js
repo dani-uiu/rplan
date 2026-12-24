@@ -21,6 +21,7 @@ function asked(key, fn, then, wait = 0) {
     if (of !== qaOf || QA.get(key) !== e) return;
     let j; try { j = await fn(); } catch (x) { j = { ok: false, error: x.message }; }
     if (of !== qaOf || QA.get(key) !== e) return;
+    if (j.late) return void QA.delete(key);
     if (j.ok === false) { e.state = 'error'; e.error = j.error; } else { e.state = 'ok'; e.data = j; }
     for (const f of e.then) f(e);
   }, wait);
