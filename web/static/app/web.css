@@ -1,0 +1,31 @@
+/* What only the web version shows, with the interface's own tokens. */
+#web-skel{position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--fg)}
+/* The empty frame until the first drawing: header, toolbar, facts, chart and status bar, or the bar of views on a phone. */
+#web-skel:not(.says){background:var(--panel)}
+#web-skel>i{display:block;background:var(--panel);height:44px;border-bottom:1px solid var(--line)}
+#web-skel>i+i{height:40px;border:0}
+#web-skel>i+i+i{height:28px;border-bottom:1px solid var(--line)}
+#web-skel>i+i+i+i{height:auto;position:absolute;inset:112px 0 24px;border-bottom:1px solid var(--line);background:linear-gradient(var(--line),var(--line)) 0 48px/100% 1px no-repeat,var(--panel)}
+@media (max-width:699px){#web-skel>i{height:48px}#web-skel>i+i{height:48px}#web-skel>i+i+i{height:36px}#web-skel>i+i+i+i{inset:132px 0 56px}}
+#web-skel.says{display:grid;place-items:center;padding:24px;overflow:auto}
+#web-skel.says>div{max-width:460px}
+#web-skel h1{font-size:20px;margin:0 0 8px}
+#web-skel p{margin:0 0 16px;font-size:14px;line-height:1.5;color:var(--mut)}
+#web-skel .why{font-size:12px;overflow-wrap:anywhere}
+#web-skel button{margin:0 8px 8px 0;padding:8px 14px;min-height:40px;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);font-weight:550}
+#web-skel button.first{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+#web-notices{flex:none}
+.web-notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.web-notice>svg.i{color:var(--acc)}
+.web-notice span{flex:1 1 220px}
+.web-notice.bad{background:var(--warn-bg)}.web-notice.bad>svg.i{color:var(--warn)}.web-notice.bad span{font-weight:550}
+.web-where{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px;margin-left:-6px;border:0;border-radius:var(--r1);background:transparent;color:inherit}
+.web-where:hover{background:var(--panel3);color:var(--fg)}.web-where:focus-visible{outline-offset:-2px}
+.web-where.bad{color:var(--warn)}
+.dlg .web-wide{height:30px}
+.web-use{flex:1;align-self:center;line-height:1.35}
+:root[data-size=phone] .dlg-foot:has(.web-use){flex-wrap:wrap}:root[data-size=phone] .web-use{flex-basis:100%}
+#web-veil{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:var(--panel);opacity:.94;pointer-events:none}
+#web-veil>div{border:2px dashed var(--acc);border-radius:var(--r3);padding:40px 48px;text-align:center;margin:16px}
+#web-veil b{display:block;font-size:20px;font-weight:650}
+@media print{#web-notices,#web-skel{display:none!important}}

@@ -1,0 +1,41 @@
+/* rplan — reports: the settings beside them and the document itself. Paper is always light. */
+#report{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:288px minmax(0,1fr);background:var(--bg)}#report[hidden]{display:none}
+.rside{display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding:12px 16px 16px;background:var(--panel);border-right:1px solid var(--line)}
+.rside h3{display:flex;align-items:center;margin:0;font-size:15px}.rside h3 .btn{margin-left:auto}
+.rside nav{display:grid;gap:1px;margin:0 -8px}.rside nav button{border:0;background:none;color:var(--fg);text-align:left;padding:6px 8px;border-radius:var(--r1);cursor:pointer;font:inherit}
+.rside nav button:hover{background:var(--panel3)}.rside nav [aria-current]{background:var(--sel);font-weight:600}
+.rpick{display:none!important}.rside .fl{display:grid;gap:4px;font-size:12px;color:var(--mut)}.rside .fl :is(select,input,textarea){width:100%;border:1px solid var(--ctl);border-radius:var(--r1);background:var(--panel);color:var(--fg);padding:5px 8px;font:inherit;font-size:13px}
+.rside textarea{resize:vertical}.rset{border-top:1px solid var(--line2);padding-top:12px}.rset>summary{cursor:pointer;font-weight:600}.rset>*{margin-top:12px}.rset>summary{margin:0}
+.rset fieldset{border:0;padding:0;margin:12px 0 0;display:grid;gap:2px}.rset legend{font-size:12px;color:var(--mut);padding:0}
+.rchk{display:flex;gap:8px;align-items:center;min-height:24px;cursor:pointer}.rchk input{margin:0;flex:none}
+.inrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.racts{display:grid;gap:8px;margin-top:auto;padding-top:12px}.racts .btn{justify-content:center}
+.rmain{overflow:auto;padding:24px;min-width:0}.rmain:focus-visible{outline-offset:-3px}.rflow:empty{display:none}
+.rsheets{display:flex;flex-direction:column;align-items:center;gap:20px;zoom:var(--pz,1)}
+/* the document */
+.paper{--fg:#12181D;--mut:#4E5A64;--line:#D9DFE3;--line2:#E7EBEE;--err:#B5123A;--good:#1B7340;--warn:#855500;color:#12181D;background:#fff;font-size:12px;line-height:1.45;color-scheme:light}
+.paper :is(h1,h2,p,dl,dd){margin:0}.paper header{margin-bottom:16px}.paper>:first-child{margin-top:0!important}
+.paper .kick{font-size:12px;font-weight:600;color:#0B6776}.paper h1{font-size:23px;line-height:1.2;font-weight:650;letter-spacing:-.01em;margin:2px 0 4px;overflow-wrap:anywhere}.paper .sub{color:var(--mut)}
+.paper .lead{color:#12181D;border-left:3px solid #7C8891;padding:2px 0 2px 14px;margin:0 0 4px}.paper .lead p{font-size:15px;line-height:1.45;max-width:68ch}.paper .lead b{font-weight:650}
+.paper .lead.bad{border-color:var(--err)}.paper .lead.warn{border-color:#C98A12}.paper .lead.good{border-color:var(--good)}
+.paper .note{margin:0 0 12px;max-width:74ch;font-size:13px}.paper h2{font-size:14px;font-weight:650;margin:22px 0 6px}.paper h2 small{font-weight:400;color:var(--mut);font-size:12px}
+.paper .rtab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.paper .rtab :is(th,td){text-align:left;vertical-align:top;padding:4px 12px 4px 0;border-bottom:1px solid var(--line2);overflow-wrap:anywhere}
+.paper .rtab :is(th,td):last-child{padding-right:0}.paper .rtab th{font-size:11px;font-weight:600;color:var(--mut);border-bottom:1px solid #7C8891;vertical-align:bottom;overflow-wrap:normal}
+.paper .rtab :is(.n){text-align:right;white-space:nowrap}.paper .rtab th.n{white-space:normal}.paper .rtab .tl{width:26%}.paper .rtab .ck{width:22px;padding-right:6px}.paper .rtab .h{text-align:center;padding:3px 1px;white-space:nowrap}
+.paper .rtab td small{display:block;color:var(--mut);font-size:11px}.paper .rtab .sum td{font-weight:600}.paper .rtab .tot td{font-weight:650;border-top:1px solid #7C8891}.paper .rtab .grp td{padding-top:12px;border-bottom-color:#7C8891}
+.paper .rtab s{color:var(--mut)}.paper .ind{display:block;padding-left:calc(var(--l) * 12px)}.paper span.bad{color:var(--err);font-weight:600}.paper .cr{color:#C8460C;font-style:normal;font-size:9px;vertical-align:1px}
+.paper .key{margin-top:6px;font-size:11px;color:var(--mut)}.paper .facts{display:flex;flex-wrap:wrap;gap:8px 36px;margin:4px 0}.paper .facts dt{font-size:11px;color:var(--mut)}.paper .facts dd{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.paper .rtrack{display:block;width:100%;height:16px}.paper .tk{display:flex;justify-content:space-between}.paper .meter{display:block;margin-top:6px}.paper .rchart{display:block;margin:4px 0}.paper svg text{font-family:var(--font)}
+.paper .rbox{display:inline-block;width:11px;height:11px;border:1.2px solid #4E5A64;border-radius:2px;vertical-align:-1px}.paper .rbox.on{background:#0B6776;border-color:#0B6776}
+.paper .heat{display:inline-block;min-width:34px;padding:1px 3px;border-radius:2px;text-align:center;font-size:11px;background:color-mix(in srgb,#1A7F8F calc(var(--a,0) * 34%),#fff)}.paper .heat.over{background:#F7DDE3;color:#8F0E2D;font-weight:650}
+:root[data-size=phone] #report:not([hidden]){display:block;overflow:auto}
+:root[data-size=phone] :is(.rside,.rmain){border:0;overflow:visible;padding:12px 16px}
+:root[data-size=phone] .rside nav{display:none}:root[data-size=phone] .rpick{display:grid!important}:root[data-size=phone] .rside :is(.btn,.rchk,summary,select,input:not([type=checkbox])){min-height:40px}
+:root[data-size=phone] .rmain{background:#fff}:root[data-size=phone] .rflow{overflow-x:auto}:root[data-size=phone] .rflow .rtab{min-width:560px}:root[data-size=phone] body:not(.printing-report) .rsheets{display:none}
+:root[data-size=phone] .rflow{display:grid;grid-template-columns:minmax(0,1fr)}:root[data-size=phone] .rflow>:is(header,.lead,.facts,p,h2){position:sticky;left:0;max-width:calc(100vw - 32px)}
+@media print{
+  body.printing-report>*:not(#report),body.printing-report :is(.rside,.rflow){display:none!important}
+  body.printing-report #report{position:static!important;display:block!important;overflow:visible;background:#fff}
+  body.printing-report .rmain{overflow:visible;padding:0}body.printing-report .rsheets{display:block!important;zoom:1!important}
+  body.printing-report .sheet{box-shadow:none;margin:0;break-after:page;break-inside:avoid;height:calc(var(--sh) - .5mm)!important}body.printing-report .sheet:last-child{break-after:auto}
+  body.printing-report *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

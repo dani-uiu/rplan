@@ -1,0 +1,62 @@
+/* rplan — the print preview and what goes to paper. */
+@media print{
+  body{overflow:visible;height:auto;background:#fff;color:#000;--bg:#fff;--panel:#fff;--panel2:#fff;--fg:#000;--mut:#444;--line:#ccc;--line2:#e5e5e5;--sum:#222;--off:#f3f3f3}
+  .top,.toolbar,.kpis,.vbar,.status,.insp,#toasts,#tip,#hint,.row.add,.del,.hl,.hr{display:none!important}
+  .work,main{display:block;overflow:visible}
+  .view{position:static;overflow:visible}
+  .corner,.thead,.gridl{position:static}
+  .row input{border:0!important}
+  .bar,.ms,.cell,.sbar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ---------- print studio ---------- */
+#print{position:fixed;inset:0;z-index:85;display:grid;grid-template-columns:320px 1fr;background:var(--bg);color:var(--fg)}
+.ps-side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:11px}
+.ps-side h3{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:8px}
+.ps-side h3 .x{margin-left:auto;border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:20px;line-height:1;padding:2px 6px;border-radius:6px}
+.ps-side h3 .x:hover{background:var(--panel3);color:var(--fg)}
+.ps-f{display:grid;gap:4px;min-width:0}
+.ps-f>span{font-size:11px;color:var(--mut);font-weight:600}
+.ps-side select,.ps-side input[type=text],.ps-side input[type=number],.ps-side input[type=date]{background:var(--panel);border:1px solid var(--ctl);border-radius:4px;padding:5px 8px;width:100%}
+.ps-row{display:flex;gap:8px;align-items:end}
+.ps-checks{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12px}
+.ps-checks label{display:flex;gap:6px;align-items:center;cursor:pointer;min-width:0;line-height:1.25}
+.ps-checks input{flex:none;margin:0}
+.ps-hf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.ps-acts{display:flex;gap:8px;margin-top:4px}
+.ps-prev{overflow:auto;padding:0 24px 24px;position:relative}
+.ps-bar{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:10px 0;background:var(--bg)}
+.ps-bar select{background:var(--panel);border:1px solid var(--ctl);border-radius:4px;height:28px;padding:0 6px}
+.ps-count{font-size:12px;color:var(--mut);margin-right:auto;font-weight:600}
+.ps-sheets{display:flex;flex-direction:column;align-items:center;gap:18px;zoom:var(--pz,1)}
+@media screen{.ps-sheets .sheet{content-visibility:auto}} /* hundreds of pages: only the ones in sight are laid out */
+.sheet{background:#fff;color:#111;box-shadow:var(--shadow);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;position:relative;flex:none}
+.sh-h,.sh-f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font:8pt/1.2 var(--font);color:#555;height:7mm;flex:none;white-space:nowrap}
+.sh-h{align-items:start}.sh-f{align-items:end}
+.sh-h span,.sh-f span{overflow:hidden;text-overflow:ellipsis}
+.sh-h span:nth-child(2),.sh-f span:nth-child(2){text-align:center}.sh-h span:nth-child(3),.sh-f span:nth-child(3){text-align:right}
+.sh-b{position:relative;overflow:hidden;flex:none}
+.ps-svg{display:block}
+/* What sticks to the edge of the screen in the app stays in its place on paper. */
+:is(.ps-tile,.ps-measure) :is(.g-s,.g-h,.g-f,.pl-h,.pl-c,.pl-s,.pl-n){position:relative;inset:auto}
+.ps-bad{padding:20px;color:#B5123A}
+.ps-clip{position:absolute;left:0;overflow:hidden}
+.ps-tile{position:absolute;left:0;top:0;transform-origin:0 0}
+.ps-tile .view,.ps-measure .view{position:static;overflow:visible}
+.ps-measure{position:absolute;left:-100000px;top:0;visibility:hidden}
+.ps-measure .view{width:max-content}
+@media print{
+  body.printing-studio>*:not(#print){display:none!important}
+  body.printing-studio #print{position:static;display:block;background:#fff}
+  body.printing-studio .ps-side,body.printing-studio .ps-bar{display:none!important}
+  body.printing-studio .ps-prev{overflow:visible;padding:0}
+  body.printing-studio .ps-sheets{zoom:1!important;gap:0;display:block}
+  body.printing-studio .sheet{box-shadow:none;margin:0;break-after:page;break-inside:avoid}
+  body.printing-studio .sheet{height:calc(var(--sh) - .5mm)!important}
+  body.printing-studio .sheet:last-child{break-after:auto}
+  body.printing-studio *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+:root[data-size=phone]{
+  #print{display:block;overflow:auto}.ps-side{border:0}.ps-prev{padding:0 12px 24px}
+}

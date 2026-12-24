@@ -1,0 +1,10 @@
+Id;Activo;Modo de tarea;Nombre de tarea;Duración;Comienzo;Fin;Predecesoras;Nivel de esquema;Nombres de los recursos;% completado;Costo
+1;Sí;Programada automáticamente;Remodelación oficina;21 días;lun 09/11/26;lun 07/12/26;;1;;18%;$ 3.200.000,00
+2;Sí;Programada automáticamente;Diseño;8 días;lun 09/11/26;mié 18/11/26;;2;;50%;$ 0,00
+3;Sí;Programada automáticamente;Levantamiento;3 días;lun 09/11/26;mié 11/11/26;;3;Ana Gómez;100%;$ 0,00
+4;Sí;Programada automáticamente;"Planos; versión final";5 días;jue 12/11/26;mié 18/11/26;3;3;"Ana Gómez;Luis[50%]";20%;$ 0,00
+5;Sí;Programada automáticamente;Obra;13 días;jue 19/11/26;lun 07/12/26;;2;;0%;$ 3.200.000,00
+6;Sí;Programada automáticamente;Demolición;3 días;jue 19/11/26;lun 23/11/26;4;3;Cuadrilla;0%;$ 1.200.000,00
+7;Sí;Programada automáticamente;Eléctrico;1 sem;mar 24/11/26;lun 30/11/26;6;3;Luis;0%;$ 2.000.000,00
+8;Sí;Programada automáticamente;Pintura;4 días;mié 02/12/26;lun 07/12/26;7FC+1 día;3;Cuadrilla;0%;$ 0,00
+9;Sí;Programada automáticamente;Entrega;0 días;lun 07/12/26;lun 07/12/26;8;2;;0%;$ 0,00

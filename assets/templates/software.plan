@@ -1,0 +1,35 @@
+project Software release == Entrega de software
+# Two rounds of building with a beta before everyone gets it == Dos rondas de desarrollo y una beta antes de llegar a todos
+resource Product owner == Responsable de producto
+resource Tech lead == Líder técnico
+resource Backend == Backend
+resource Frontend == Frontend
+resource QA == Calidad
+resource UX designer == Diseño UX
+task 1 | Plan == Planeación |
+  task 2 | Problem and success measures == Problema y medidas de éxito | 2d | | Product owner
+  task 3 | Requirements and priorities == Requisitos y prioridades | 3d | 2 | Product owner
+  task 4 | Architecture and risks == Arquitectura y riesgos | 3d | 3SS+1d | Tech lead
+  task 5 | Screens and flows == Pantallas y flujos | 5d | 3 | UX designer
+  task 6 | Scope agreed == Alcance acordado | 0 | 4,5
+task 7 | Build, round 1 == Desarrollo, ronda 1 |
+  task 8 | Data model and API == Modelo de datos y API | 8d | 6 | Backend
+  task 9 | Main screens == Pantallas principales | 8d | 6 | Frontend
+  task 10 | Test plan and automated tests == Plan de pruebas y pruebas automáticas | 6d | 6 | QA
+  task 11 | First working version == Primera versión que funciona | 0 | 8,9
+task 12 | Build, round 2 == Desarrollo, ronda 2 |
+  task 13 | Integrations and permissions == Integraciones y permisos | 7d | 11 | Backend
+  task 14 | Settings, errors and empty states == Ajustes, errores y estados vacíos | 6d | 11 | Frontend
+  task 15 | Test round 1 == Probar la ronda 1 | 4d | 10,11 | QA
+  task 16 | Security and performance review == Revisión de seguridad y rendimiento | 3d | 13 | Tech lead
+  task 17 | Features complete == Funciones completas | 0 | 13,14,15
+task 18 | Beta == Beta |
+  task 19 | Full regression test == Prueba de regresión completa | 4d | 17 | QA
+  task 20 | Beta with real users == Beta con usuarios reales | 10d | 19 | Product owner
+  task 21 | Fix what the beta found == Corregir lo que encontró la beta | 5d | 16,20FS-5d | Backend,Frontend
+task 22 | Release == Entrega |
+  task 23 | Help pages and release notes == Ayuda y notas de la versión | 3d | 17 | UX designer
+  task 24 | Deployment rehearsal and rollback plan == Ensayo de la publicación y plan para revertirla | 1d | 21 | Tech lead
+  task 25 | Go or no-go meeting == Reunión para decidir la publicación | 1h | 20,23,24 | Product owner,Tech lead,QA
+  task 26 | Released == Publicado | 0 | 25
+  task 27 | Close support after the release == Soporte cercano tras la entrega | 5d | 26 | Backend[50%],Frontend[50%]

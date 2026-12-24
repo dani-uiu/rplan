@@ -1,0 +1,72 @@
+name: Release
+
+# Builds and tests rplan for Windows (zip and installer) and Linux (tar.gz and .deb). The Mac .dmg comes from macos.yml.
+# The installers are sold, so they are never attached to a release, and the packages are only kept as artifacts
+# when this runs in a private repository: anyone signed in can download the artifacts of a public one.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            assets: rplan-windows-x64.zip rplan-windows-x64-setup.exe
+          - os: ubuntu-22.04 # an older one on purpose: what it builds also runs on newer systems
+            assets: rplan-linux-x64.tar.gz rplan-linux-x64.deb
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test --release
+      - name: Build
+        run: cargo build --release
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item target/release/rplan.exe, README.md, LICENSE, THIRD-PARTY-NOTICES.md dist/
+          Compress-Archive -Path dist/* -DestinationPath rplan-windows-x64.zip
+      - name: Installer (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DVersion=$version" assets\windows\rplan.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Move-Item target\setup\rplan-windows-x64-setup.exe .
+      - name: The installer installs, and leaves nothing behind
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\rplan"
+          Start-Process .\rplan-windows-x64-setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES' -Wait
+          & "$dir\rplan.exe" version
+          if ((Get-ItemProperty 'HKCU:\Software\Classes\.plan').'(default)' -ne 'rplan.project') { throw 'no file association' }
+          Start-Process "$dir\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES' -Wait
+          Start-Sleep 3
+          if ((Test-Path "$dir\rplan.exe") -or (Test-Path 'HKCU:\Software\Classes\rplan.project')) { throw 'something is left' }
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p dist/rplan && cp target/release/rplan README.md LICENSE THIRD-PARTY-NOTICES.md assets/rplan.svg dist/rplan/
+          tar -czf rplan-linux-x64.tar.gz -C dist rplan
+          sh scripts/linux-deb.sh && mv target/rplan-linux-x64.deb .
+          sudo apt-get install -y --no-install-recommends ./rplan-linux-x64.deb && /usr/bin/rplan version
+      - name: Checksums
+        shell: bash
+        run: for f in ${{ matrix.assets }}; do sha256sum "$f" > "$f.sha256"; cat "$f.sha256"; done
+      - uses: actions/upload-artifact@v4
+        if: github.event.repository.private
+        with:
+          name: rplan-${{ matrix.os }}
+          path: rplan-*-x64*

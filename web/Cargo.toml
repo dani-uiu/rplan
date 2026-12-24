@@ -1,0 +1,15 @@
+[package]
+name = "rplan-web"
+version = "0.2.1"
+edition = "2021"
+description = "rplan's engine for the browser"
+license-file = "../LICENSE"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+doc = false
+
+[dependencies]
+rplan = { path = ".." }

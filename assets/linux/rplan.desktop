@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=rplan
+GenericName=Project planner
+GenericName[es]=Planificador de proyectos
+Comment=Gantt charts and project schedules
+Comment[es]=Diagramas de Gantt y cronogramas de proyectos
+Exec=rplan app %f
+Icon=rplan
+Terminal=false
+Categories=Office;ProjectManagement;
+Keywords=gantt;schedule;planning;cronograma;planificación;
+MimeType=application/x-rplan;

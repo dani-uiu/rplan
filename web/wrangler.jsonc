@@ -1,0 +1,15 @@
+// The site and the app are only files: no code runs on the server and nothing reaches it.
+// Build first (`node web/build.mjs`), then, from this folder, `wrangler deploy` with
+// CLOUDFLARE_ACCOUNT_ID set to the account that owns the domain.
+{
+  "name": "rplan-sitio",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "rplan.daniui.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

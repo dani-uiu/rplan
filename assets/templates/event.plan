@@ -1,0 +1,35 @@
+project Event == Evento
+# A conference or celebration, from the budget to the thank-you notes == Un congreso o una celebración, del presupuesto a los agradecimientos
+resource Event lead == Líder del evento
+resource Program == Programa
+resource Communication == Comunicación
+resource Logistics == Logística
+task 1 | Concept == Concepto |
+  task 2 | Purpose, audience and size == Propósito, público y tamaño | 2d | | Event lead
+  task 3 | Budget == Presupuesto | 3d | 2 | Event lead
+  task 4 | Compare and visit venues == Comparar y visitar lugares | 5d | 2 | Logistics
+  task 5 | Venue and date booked == Lugar y fecha reservados | 0 | 3,4
+task 6 | Program == Programa del evento |
+  task 7 | Invite speakers or artists == Invitar ponentes o artistas | 10d | 5 | Program
+  task 8 | Draft the program == Armar el programa | 4d | 7 | Program
+  task 9 | Program confirmed == Programa confirmado | 0 | 8
+task 10 | Attendance == Asistencia |
+  task 11 | Name, look and event page == Nombre, imagen y página del evento | 5d | 5 | Communication
+  task 12 | Open registration == Abrir inscripciones | 1d | 11 | Communication
+  task 13 | Announce and remind == Anunciar y recordar | 15d | 9,12 | Communication[60%]
+  task 14 | Sponsors and partners == Patrocinadores y aliados | 12d | 5 | Event lead
+  task 15 | Registration closed == Inscripciones cerradas | 0 | 13
+task 16 | Logistics == Logística del evento |
+  task 17 | Catering == Comida y bebidas | 3d | 5 | Logistics
+  task 18 | Sound, screens and internet == Sonido, pantallas e internet | 3d | 9 | Logistics
+  task 19 | Permits and insurance == Permisos y seguros | 5d | 17 | Logistics
+  task 20 | Signs, badges and materials == Señalización, gafetes y materiales | 4d | 15 | Communication
+  task 21 | Final headcount to suppliers == Confirmar asistentes a proveedores | 1d | 15 | Logistics
+task 22 | Event days == Días del evento |
+  task 23 | Set up and rehearse == Montaje y ensayo | 1d | 14,18,19,20,21 | Logistics,Program
+  task 24 | The event == El evento | 1d | 23 | Event lead,Program,Communication,Logistics
+  task 25 | Take down == Desmontaje | 4h | 24 | Logistics
+task 26 | After == Después |
+  task 27 | Thank-yous, photos and survey == Agradecimientos, fotos y encuesta | 2d | 24 | Communication
+  task 28 | Pay suppliers and close accounts == Pagar proveedores y cerrar cuentas | 3d | 25 | Event lead
+  task 29 | Event closed == Evento cerrado | 0 | 27,28

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="rplan-token" content="__RPLAN_TOKEN__">
+<meta name="theme-color" content="#FFFFFF">
+<title>rplan</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 256x256">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/ui/boot.js"></script>
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/base.css">
+<link rel="stylesheet" href="/ui/shell.css">
+<link rel="stylesheet" href="/ui/gantt.css">
+<link rel="stylesheet" href="/ui/views.css">
+<link rel="stylesheet" href="/ui/overview.css">
+<link rel="stylesheet" href="/ui/insights.css">
+<link rel="stylesheet" href="/ui/board.css">
+<link rel="stylesheet" href="/ui/calendar.css">
+<link rel="stylesheet" href="/ui/people.css">
+<link rel="stylesheet" href="/ui/panels.css">
+<link rel="stylesheet" href="/ui/start.css">
+<link rel="stylesheet" href="/ui/import.css">
+<link rel="stylesheet" href="/ui/reports.css">
+<link rel="stylesheet" href="/ui/print.css">
+<style id="page-setup"></style>
+</head>
+<body>
+<header class="top">
+  <span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0C3A43"/><path d="M13 52V28a14 14 0 0 1 14-14h15v11H28a4 4 0 0 0-4 4v23z" fill="#fff"/><rect x="30" y="31" width="22" height="11" rx="3" fill="#F26A21"/></svg></span>
+  <button id="project" data-menu="project" aria-haspopup="dialog"></button>
+  <nav class="tabs" id="tabs"></nav>
+  <button id="find" data-act="palette" aria-haspopup="dialog"></button>
+  <div class="tools" id="tools"></div>
+</header>
+<section class="toolbar" id="toolbar" role="toolbar"></section>
+<section class="kpis" id="kpis"></section>
+<div class="work">
+  <main id="main"></main>
+  <aside class="insp" id="insp" hidden></aside>
+</div>
+<footer class="status">
+  <span id="fpath"></span>
+  <span id="saved"></span>
+  <span class="zoomctl"><button data-act="uiz-out">−</button><button id="uiz" data-menu="uizoom">100%</button><button data-act="uiz-in">+</button></span>
+</footer>
+<nav class="vbar" id="vbar"></nav>
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dlg"></div></dialog>
+<dialog id="pal"></dialog>
+<dialog id="ask" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-text"></dialog>
+<div id="start" hidden></div>
+<div id="report" hidden></div>
+<input type="file" id="file" accept=".xlsx,.xlsm,.xltx,.csv,.tsv,.tab,.txt,.xml,.pod,.xer,.gan,.json,.plan,.mpp,.mpt" multiple hidden>
+<datalist id="dl-people"></datalist>
+<div id="toasts"></div>
+<div id="tip"></div>
+<div id="hint" role="tooltip" hidden></div>
+<script src="/ui/i18n.js"></script>
+<script src="/ui/icons.js"></script>
+<script src="/ui/registry.js"></script>
+<script src="/ui/core.js"></script>
+<script src="/ui/shell.js"></script>
+<script src="/ui/gantt.js"></script>
+<script src="/ui/views.js"></script>
+<script src="/ui/panels.js"></script>
+<script src="/ui/reports.js"></script>
+<script src="/ui/print.js"></script>
+<script src="/ui/move.js"></script>
+<script src="/ui/timeline.js"></script>
+<script src="/ui/grid.js"></script>
+<script src="/ui/commands.js"></script>
+<script src="/ui/notes.js"></script>
+<script src="/ui/import.js"></script>
+<script src="/ui/share.js"></script>
+<script src="/ui/files.js"></script>
+<script src="/ui/start.js"></script>
+<script src="/ui/overview.js"></script>
+<script src="/ui/insights.js"></script>
+<script src="/ui/risk.js"></script>
+<script src="/ui/scenarios.js"></script>
+<script src="/ui/board.js"></script>
+<script src="/ui/calendar.js"></script>
+<script src="/ui/people.js"></script>
+<script src="/ui/events.js"></script>
+</body>
+</html>

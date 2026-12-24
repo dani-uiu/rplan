@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Unit tests
+        run: cargo test --release
+      - name: Build
+        run: cargo build --release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: UI tests (headless Chrome/Edge)
+        shell: bash
+        env:
+          RPLAN_TEST_PACE: 3 # the machines of CI are slow: the short waits of the tests last longer
+        run: node tests/ui_test.mjs "target/release/rplan$([ "$RUNNER_OS" = Windows ] && echo .exe)"
+      - name: Upload UI screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-failures-${{ matrix.os }}
+          path: ui-shots/
+          if-no-files-found: ignore
+
+  web:
+    name: web version
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the web version
+        run: node web/build.mjs
+      - name: Web tests (headless Chrome)
+        run: node tests/web_test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rplan-web
+          path: web/dist/

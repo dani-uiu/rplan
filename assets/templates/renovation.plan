@@ -1,0 +1,38 @@
+project Home renovation == Remodelación
+# Permits, trades in the right order, drying times and handover == Permisos, oficios en su orden, secado y entrega
+resource Owner == Propietario
+resource Architect == Arquitectura
+resource Site manager == Jefe de obra
+resource Builders == Albañilería
+resource Electrician == Electricista
+resource Plumber == Plomería
+resource Carpenter == Carpintería
+resource Painter == Pintura
+task 1 | Design and permits == Diseño y permisos |
+  task 2 | Measure and survey == Medición y levantamiento | 2d | | Architect
+  task 3 | Drawings and materials == Planos y materiales | 8d | 2 | Architect
+  task 4 | Quotes and contract == Cotizaciones y contrato | 5d | 3 | Owner
+  task 5 | Building permit == Permiso de construcción | 15d | 3 | Architect[20%]
+  task 6 | Ready to start == Listos para empezar | 0 | 4,5
+task 7 | Preparation == Preparación |
+  task 8 | Order long-lead materials == Pedir los materiales que tardan en llegar | 1d | 4 | Site manager
+  task 9 | Protect, disconnect and fence == Proteger, desconectar y cerrar | 1d | 6 | Builders
+  task 10 | Demolition and removal == Demolición y retiro de escombros | 4d | 9 | Builders
+task 11 | Structure and installations == Estructura e instalaciones |
+  task 12 | Walls and structure == Muros y estructura | 8d | 10 | Builders
+  task 13 | Pipes and drains == Tuberías y drenaje | 5d | 12FS-3d | Plumber
+  task 14 | Wiring and boxes == Cableado y cajas | 5d | 12FS-2d | Electrician
+  task 15 | Inspection before closing walls == Inspección antes de cerrar muros | 1d | 13,14 | Site manager
+  task 16 | Plaster and floor base == Aplanados y firme del piso | 5d | 15 | Builders
+  task 17 | Drying == Secado | 7ed | 16
+task 18 | Finishes == Acabados |
+  task 19 | Tiles == Azulejos | 5d | 17 | Builders
+  task 20 | First coats of paint == Primeras manos de pintura | 4d | 17 | Painter
+  task 21 | Doors, cabinets and flooring == Puertas, muebles y piso | 6d | 19,20,8FS+20d | Carpenter
+  task 22 | Sinks, taps and appliances == Lavabos, llaves y electrodomésticos | 2d | 21 | Plumber
+  task 23 | Lights and sockets == Lámparas y contactos | 2d | 21 | Electrician
+  task 24 | Last coat and touch-ups == Última mano y retoques | 2d | 22,23 | Painter
+task 25 | Handover == Entrega |
+  task 26 | Walk through and defect list == Recorrido y lista de detalles | 1d | 24 | Owner,Site manager
+  task 27 | Fix defects and clean == Corregir detalles y limpiar | 3d | 26 | Builders
+  task 28 | Keys handed over == Entrega de llaves | 0 | 27

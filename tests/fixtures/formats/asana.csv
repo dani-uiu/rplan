@@ -1,0 +1,6 @@
+Task ID,Created At,Completed At,Last Modified,Name,Section/Column,Assignee,Assignee Email,Start Date,Due Date,Tags,Notes,Projects,Parent task,Blocked By (Dependencies),Blocking (Dependencies)
+1200000000000001,2026-10-01,2026-11-10,2026-11-10,Research,To do,Ana,ana@example.com,2026-11-09,2026-11-10,,,Launch,,,
+1200000000000002,2026-10-01,,2026-11-01,Write copy,Doing,Bo,bo@example.com,2026-11-11,2026-11-13,web,"Two pages,
+no more",Launch,,Research,
+1200000000000003,2026-10-01,,2026-11-01,Headline,,Bo,bo@example.com,,2026-11-12,,,,Write copy,,
+1200000000000004,2026-10-01,,2026-11-01,Publish,Doing,,,,2026-11-16,,,Launch,,Write copy,

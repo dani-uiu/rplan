@@ -1,0 +1,35 @@
+project Product launch == Lanzamiento de producto
+# Message, materials and channels ready on the same day == Mensaje, materiales y canales listos el mismo día
+resource Marketing lead == Líder de marketing
+resource Product == Producto
+resource Designer == Diseño
+resource Writer == Redacción
+resource Sales == Ventas
+resource Media == Medios
+task 1 | Strategy == Estrategia |
+  task 2 | Customer interviews == Entrevistas con clientes | 5d | | Product
+  task 3 | Competitors and price == Competencia y precio | 3d | | Marketing lead
+  task 4 | Message and promise == Mensaje y promesa | 3d | 2,3 | Marketing lead
+  task 5 | Goals, budget and channels == Metas, presupuesto y canales | 2d | 4 | Marketing lead
+  task 6 | Launch plan approved == Plan de lanzamiento aprobado | 0 | 5
+task 7 | Materials == Materiales |
+  task 8 | Campaign idea and look == Idea e imagen de la campaña | 5d | 6 | Designer
+  task 9 | Texts for page, email and ads == Textos para página, correo y anuncios | 5d | 6 | Writer
+  task 10 | Photos and video == Fotos y video | 6d | 8 | Designer
+  task 11 | Product page == Página del producto | 4d | 9,8 | Product
+  task 12 | Adapt to each channel == Adaptar a cada canal | 3d | 10,9 | Designer
+  task 13 | Materials approved == Materiales aprobados | 0 | 11,12
+task 14 | Channels == Canales |
+  task 15 | Sales guide and training == Guía y capacitación de ventas | 4d | 9 | Sales
+  task 16 | Press and creator list == Lista de prensa y creadores | 3d | 6 | Media
+  task 17 | Book ads == Reservar anuncios | 2d | 16 | Media
+  task 18 | Set up email and tracking == Configurar correo y seguimiento | 3d | 6 | Marketing lead
+  task 19 | Previews for press and customers == Avances para prensa y clientes | 4d | 13,17 | Media
+task 20 | Launch == Lanzamiento |
+  task 21 | Final checks == Revisión final | 1d | 13,15,18,19 | Marketing lead
+  task 22 | Launch day == Día del lanzamiento | 0 | 21
+  task 23 | Run and adjust the campaign == Llevar y ajustar la campaña | 15d | 22 | Media
+  task 24 | Follow up leads == Seguimiento a clientes potenciales | 15d | 22 | Sales
+task 25 | Results == Resultados |
+  task 26 | Measure and compare with the goals == Medir y comparar con las metas | 3d | 23,24 | Marketing lead
+  task 27 | Results shared == Resultados compartidos | 0 | 26

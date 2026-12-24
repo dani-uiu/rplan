@@ -1,0 +1,65 @@
+rplan Source-Available License
+Version 1.0, 24 December 2026
+
+Copyright (c) 2026 dani-uiu. All rights reserved.
+
+rplan is not open source. Its source code is public so that you can read it,
+check it, build it and change it for yourself, under the terms below. "rplan"
+means the source code in this repository and the programs, images, sounds and
+documents made from it. By using it you accept these terms.
+
+1. What you may do, at no cost
+
+   a. Read and study the source code.
+   b. Build rplan from the source code, change it, and use the result yourself,
+      or inside your own organization, for any purpose, including paid work.
+   c. Use the official copies you obtained from the author or from a store the
+      author chose, and keep backups of them.
+   d. Fork the repository on GitHub, and publish changes there, in order to
+      propose them to the author.
+   e. Publish screenshots, videos, streams, reviews and articles about rplan,
+      and earn money from them.
+   f. Use the official web version at https://rplan.daniui.dev for any purpose,
+      including paid work.
+
+2. What you may not do without written permission from the author
+
+   a. Give, sell, rent, sublicense or publish copies of rplan, changed or not,
+      as source code or as a built program, except as section 1(d) allows.
+   b. Offer rplan, changed or not, to other people as a hosted service or
+      website.
+   c. Remove or change the copyright and license notices.
+   d. Use the name or the logo of rplan for another product, or suggest that the
+      author endorses it.
+
+3. Your work is yours
+
+   What you make with rplan belongs to you. This license claims no rights
+   over it.
+
+4. Contributions
+
+   If you propose a change, you keep your copyright in it, and you give the
+   author a perpetual, worldwide, royalty-free, irrevocable right to use, change,
+   distribute, sell and relicense it as part of rplan. You confirm that you
+   have the right to do so.
+
+5. Earlier versions and third-party parts
+
+   Copies published before 24 December 2026 under MIT or Apache-2.0
+   keep that license. This license applies to everything published after them.
+   The parts listed in THIRD-PARTY-NOTICES.md keep their own licenses.
+
+6. Ending
+
+   If you break these terms, your rights under this license end. They come back
+   if you fix the problem within 30 days of learning about it.
+
+7. No warranty
+
+   rplan IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+   AND NONINFRINGEMENT. AS FAR AS THE LAW ALLOWS, THE AUTHOR IS NOT LIABLE FOR ANY
+   CLAIM, DAMAGE OR OTHER LIABILITY ARISING FROM rplan OR ITS USE.
+
+Nothing here limits rights that the law gives you and that cannot be waived.

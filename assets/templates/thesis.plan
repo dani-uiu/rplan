@@ -1,0 +1,33 @@
+project Thesis or research == Tesis o investigación
+# From the question to the defense, with your supervisor's reviews == De la pregunta a la defensa, con las revisiones de tu asesor
+resource Researcher == Tesista
+resource Supervisor == Asesor
+task 1 | Proposal == Propuesta |
+  task 2 | Topic and research question == Tema y pregunta de investigación | 5d | | Researcher
+  task 3 | First reading == Primera lectura | 10d | 2 | Researcher
+  task 4 | Write the proposal == Escribir la propuesta | 7d | 3 | Researcher
+  task 5 | Supervisor's review == Revisión del asesor | 5d | 4 | Supervisor[20%]
+  task 6 | Proposal approved == Propuesta aprobada | 0 | 5
+task 7 | Literature == Estado del arte |
+  task 8 | Search and select sources == Buscar y elegir fuentes | 10d | 6 | Researcher[50%]
+  task 9 | Literature chapter == Capítulo del estado del arte | 12d | 8 | Researcher
+task 10 | Method == Método |
+  task 11 | Design the study == Diseñar el estudio | 8d | 6 | Researcher[50%]
+  task 12 | Ethics approval == Aprobación del comité de ética | 15d | 11 |
+  task 13 | Pilot test == Prueba piloto | 5d | 9,12 | Researcher
+task 14 | Data == Datos |
+  task 15 | Collect the data == Recopilar los datos | 25d | 13 | Researcher[80%]
+  task 16 | Clean and organize == Limpiar y ordenar | 5d | 15 | Researcher
+  task 17 | Analyze == Analizar | 15d | 16 | Researcher
+  task 18 | Results complete == Resultados completos | 0 | 17
+task 19 | Writing == Redacción |
+  task 20 | Method and results == Método y resultados | 10d | 18 | Researcher
+  task 21 | Discussion and conclusions == Discusión y conclusiones | 8d | 20 | Researcher
+  task 22 | Introduction and summary == Introducción y resumen | 4d | 21 | Researcher
+  task 23 | Full review == Revisión completa | 10d | 22 | Supervisor[20%]
+  task 24 | Corrections and format == Correcciones y formato | 7d | 23 | Researcher
+  task 25 | Submitted == Entrega | 0 | 24
+task 26 | Defense == Defensa |
+  task 27 | Examiners read it == Lectura del jurado | 20d | 25 |
+  task 28 | Slides and rehearsal == Presentación y ensayo | 5d | 27FS-5d | Researcher
+  task 29 | Defense day == Día de la defensa | 0 | 27,28

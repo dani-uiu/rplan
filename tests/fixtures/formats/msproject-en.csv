@@ -1,0 +1,8 @@
+ID,Active,Task Mode,Name,Duration,Start,Finish,Predecessors,Outline Level,Resource Names,Notes
+1,Yes,Auto Scheduled,Website,10 days,Mon 11/9/26 8:00 AM,Fri 11/20/26 5:00 PM,,1,,
+2,Yes,Auto Scheduled,Wireframes,4 days,Mon 11/9/26 8:00 AM,Thu 11/12/26 5:00 PM,,2,Ana,"First draft,
+then review"
+3,Yes,Auto Scheduled,Build,5 days,Fri 11/13/26 8:00 AM,Thu 11/19/26 5:00 PM,2,2,"Ana[50%],Bo",
+4,No,Auto Scheduled,Nice to have,2 days,Mon 11/9/26 8:00 AM,Tue 11/10/26 5:00 PM,,2,,
+5,Yes,Auto Scheduled,Tests,1 day,Fri 11/20/26 8:00 AM,Fri 11/20/26 5:00 PM,3FS+0 days,2,Cy,
+6,Yes,Auto Scheduled,Go live,0 days,Fri 11/20/26 5:00 PM,Fri 11/20/26 5:00 PM,5,2,,

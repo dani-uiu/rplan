@@ -1,0 +1,70 @@
+ERMHDR	8.2.0	2026-11-16	Project	admin	admin	dbxDatabaseNoName	Project Management	EUR
+%T	CURRTYPE
+%F	curr_id	decimal_digit_cnt	curr_symbol	decimal_symbol	digit_group_symbol	pos_curr_fmt_type	neg_curr_fmt_type	curr_type	curr_short_name	group_digit_cnt	base_exch_rate
+%R	1		€	,					EUR		1
+%T	PROJECT
+%F	proj_id	proj_short_name	clndr_id	last_recalc_date	plan_start_date	plan_end_date
+%R	500	BRIDGE	10	2026-11-16 07:00	2026-11-09 07:00	
+%R	501	ROAD	10	2026-11-09 07:00	2026-11-09 07:00	
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	last_chng_date	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	10	Y	Obra 5 días				CA_Base	8					(0||CalendarData()(  (0||DaysOfWeek()((0||1()())(0||2()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||3()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||4()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||5()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||6()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||7()())))(0||VIEW(ShowTotal|N)())(0||Exceptions()((0||0(d|46342)())(0||1(d|46347)((0||0(s|07:00|f|12:00)()))))))) 
+%R	11	N	Fraguado 7 días				CA_Base	8					(0||CalendarData()(  (0||DaysOfWeek()((0||1()((0||0(s|07:00|f|15:00)())))(0||2()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||3()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||4()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||5()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||6()((0||0(s|07:00|f|12:00)())(0||1(s|13:00|f|16:00)())))(0||7()((0||0(s|07:00|f|15:00)())))))(0||VIEW(ShowTotal|N)())(0||Exceptions()((0||0(d|46342)())(0||1(d|46347)((0||0(s|07:00|f|12:00)()))))))) 
+%T	PROJWBS
+%F	wbs_id	proj_id	obs_id	seq_num	proj_node_flag	sum_data_flag	status_code	wbs_short_name	wbs_name	phase_id	parent_wbs_id
+%R	1	500		1	Y			BRIDGE	Puente peatonal		99
+%R	3	500		20	N			SUP	Superestructura		1
+%R	2	500		10	N			CIM	Cimentación		1
+%R	4	500		30	N			VAC	Vacío		1
+%R	8	501		1	Y			ROAD	Road		99
+%T	RSRC
+%F	rsrc_id	parent_rsrc_id	clndr_id	email_addr	rsrc_name	rsrc_short_name	rsrc_type	rsrc_notes
+%R	70		10		Cuadrilla A	CA	RT_Labor	
+%R	71		10		Concreto	CON	RT_Mat	
+%R	72		10		Not used	NU	RT_Labor	
+%T	RSRCRATE
+%F	rsrc_rate_id	rsrc_id	max_qty_per_hr	cost_per_qty	start_date
+%R	1	70	2	45,5	2026-01-01 00:00
+%R	2	70	2	50	2026-12-01 00:00
+%R	3	71	0	120	2026-01-01 00:00
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	remain_drtn_hr_cnt	target_drtn_hr_cnt	cstr_date	act_start_date	act_end_date	early_start_date	early_end_date	target_start_date	target_end_date	cstr_type	cstr_date2	cstr_type2
+%R	900	500	1	10	0	CP_Drtn	TT_Mile		TK_Complete	A1000	Inicio	0	0		2026-11-09 07:00				2026-11-09 07:00				
+%R	901	500	2	10	0	CP_Drtn	TT_Task		TK_Complete	A1010	Excavación	0	32		2026-11-09 07:00	2026-11-13 16:00			2026-11-09 07:00	2026-11-12 16:00			
+%R	902	500	2	10	0	CP_Drtn	TT_Task		TK_Active	A1020	Zapatas	24	40		2026-11-13 07:00		2026-11-16 07:00	2026-11-18 16:00	2026-11-13 07:00	2026-11-19 16:00			
+%R	903	500	2	11	0	CP_Drtn	TT_Task		TK_NotStart	A1030	Fraguado	56	56				2026-11-19 07:00	2026-11-25 16:00	2026-11-19 07:00	2026-11-25 16:00			
+%R	904	500	3	10	0	CP_Drtn	TT_Task		TK_NotStart	A2000	Vigas	40	40	2026-11-30 07:00			2026-11-30 07:00	2026-12-04 16:00	2026-11-30 07:00	2026-12-04 16:00	CS_MSOA	2026-12-11 16:00	CS_MEOB
+%R	905	500	3	10	0	CP_Drtn	TT_FinMile		TK_NotStart	A2010	Entrega	0	0				2026-12-07 16:00	2026-12-07 16:00	2026-12-07 16:00	2026-12-07 16:00			
+%R	950	501	8	10	0	CP_Drtn	TT_Task		TK_NotStart	R1	Paving	8	8				2026-11-09 07:00	2026-11-09 16:00					
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt
+%R		901	900			PR_FS	0
+%R		902	901			PR_SS	32
+%R		903	902			PR_FS	0
+%R		904	903			PR_FS	0
+%R		905	904			PR_FS	8
+%R		905	950			PR_FS	0
+%T	TASKRSRC
+%F	taskrsrc_id	task_id	proj_id	rsrc_id	target_qty	target_qty_per_hr	remain_qty
+%R	1	902		70	40	1	
+%R	2	902		71	12.5	0.3125	
+%R	3	904		70	80	2	
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_short_len	seq_num	actv_code_type	proj_id	wbs_id	actv_code_type_scope
+%R	5			Frente			AS_Global
+%T	ACTVCODE
+%F	actv_code_id	parent_actv_code_id	actv_code_type_id	actv_code_name	short_name	seq_num	color
+%R	51		5	Margen norte	N		
+%T	TASKACTV
+%F	task_id	actv_code_type_id	actv_code_id	proj_id
+%R	901	5	51	500
+%T	UDFTYPE
+%F	udf_type_id	table_name	udf_type_name	udf_type_label	logical_data_type
+%R	9	TASK	user_1	Contrato	FT_TEXT
+%T	UDFVALUE
+%F	udf_type_id	fk_id	proj_id	udf_date	udf_number	udf_text	udf_code_id
+%R	9	904	500			C-014	
+%T	TASKMEMO
+%F	memo_id	task_id	memo_type_id	proj_id	task_memo
+%R	1	904			<HTML><BODY><P>Grúa &amp; permiso</P></BODY></HTML>
+%E

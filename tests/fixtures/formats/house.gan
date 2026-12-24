@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="House" company="" webLink="http://" view-date="2026-11-02" view-index="0" gantt-divider-location="374" resource-divider-location="322" version="3.4.3401" locale="en_US">
+    <description><![CDATA[A small house]]></description>
+    <view zooming-state="default:2" id="gantt-chart"><field id="tpd3" name="Name" width="150" order="0"/></view>
+    <view id="resource-table"/>
+    <!-- -->
+    <calendars base-id="none">
+        <day-types>
+            <day-type id="0"/>
+            <day-type id="1"/>
+            <default-week id="1" name="default" sun="1" mon="0" tue="0" wed="0" thu="0" fri="0" sat="1"/>
+            <only-show-weekends value="false"/>
+            <overriden-day-types/>
+            <days/>
+        </day-types>
+        <date year="2026" month="11" date="16" type="HOLIDAY"><![CDATA[Independencia de Cartagena]]></date>
+        <date year="" month="12" date="25" type="HOLIDAY"><![CDATA[Christmas]]></date>
+    </calendars>
+    <tasks empty-milestones="true">
+        <taskproperties>
+            <taskproperty id="tpd0" name="type" type="default" valuetype="icon"/>
+            <taskproperty id="tpd3" name="name" type="default" valuetype="text"/>
+            <taskproperty id="tpc0" name="Zone" type="custom" valuetype="text"/>
+            <taskproperty id="tpc1" name="Permit" type="custom" valuetype="boolean" defaultvalue="false"/>
+        </taskproperties>
+        <task id="0" name="Foundations" color="#8cb6ce" meeting="false" start="2026-11-02" duration="9" complete="40" expand="true">
+            <task id="1" name="Dig" color="#8cb6ce" meeting="false" start="2026-11-02" duration="4" complete="100" expand="true">
+                <notes><![CDATA[Mind the pipe & the cable]]></notes>
+                <depend id="2" type="2" difference="0" hardness="Strong"/>
+                <customproperty taskproperty-id="tpc0" value="North"/>
+                <customproperty taskproperty-id="tpc1" value="true"/>
+            </task>
+            <task id="2" name="Pour" color="#8cb6ce" meeting="false" start="2026-11-06" duration="5" complete="0" priority="2" expand="true">
+                <depend id="3" type="2" difference="2" hardness="Rubber"/>
+            </task>
+        </task>
+        <task id="3" name="Walls" color="#8cb6ce" meeting="false" start="2026-11-23" duration="5" complete="0" thirdDate="2026-11-23" thirdDate-constraint="1" expand="true">
+            <depend id="4" type="2" difference="0" hardness="Strong"/>
+        </task>
+        <task id="4" name="Handover" color="#000000" meeting="true" start="2026-11-30" duration="0" complete="0" expand="true"/>
+    </tasks>
+    <resources>
+        <resource id="0" name="Marta" function="Default:1" contacts="marta@example.com" phone="555"><rate name="standard" value="400"/></resource>
+        <resource id="1" name="Crew" function="Default:0" contacts="" phone=""/>
+    </resources>
+    <allocations>
+        <allocation task-id="1" resource-id="1" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="3" resource-id="0" function="Default:1" responsible="false" load="50.0"/>
+    </allocations>
+    <vacations><vacation start="2026-12-01" end="2026-12-03" resourceid="0"/></vacations>
+    <previous>
+        <previous-tasks name="First plan"><previous-task id="1" start="2026-11-02" duration="3" meeting="false" super="2"/></previous-tasks>
+    </previous>
+    <roles roleset-name="Default"/>
+</project>

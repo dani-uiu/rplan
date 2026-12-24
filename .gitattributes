@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.dll binary
+*.png binary
+*.ico binary
+*.xlsx binary
+*.pod binary
+*.wasm binary
+tests/fixtures/formats/* -text

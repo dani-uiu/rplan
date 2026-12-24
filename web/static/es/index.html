@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rplan: planificador de proyectos gratis en tu navegador</title>
+<meta name="description" content="Planea proyectos con un diagrama de Gantt, entiende por qué cada tarea cae en su fecha y calcula qué probabilidad tienes de entregar a tiempo. Gratis y sin crear cuenta.">
+<meta name="theme-color" content="#0C3A43">
+<link rel="canonical" href="https://rplan.daniui.dev/es/">
+<link rel="alternate" hreflang="en" href="https://rplan.daniui.dev/">
+<link rel="alternate" hreflang="es" href="https://rplan.daniui.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://rplan.daniui.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rplan">
+<meta property="og:title" content="rplan: planea tu proyecto y entiende cada fecha">
+<meta property="og:description" content="Planificador de proyectos gratis en tu navegador, con aplicación para Windows, macOS y Linux. Sin crear cuenta.">
+<meta property="og:url" content="https://rplan.daniui.dev/es/">
+<meta property="og:image" content="https://rplan.daniui.dev/media/og-es.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rplan con el diagrama de Gantt de la remodelación de una biblioteca">
+<meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{{preload}}
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"rplan","url":"https://rplan.daniui.dev/es/","description":"Planificador de proyectos, gratis en el navegador, con diagrama de Gantt, ruta crítica, recursos, líneas base y simulación de riesgo.","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux, web browser","softwareVersion":"{{version}}","license":"https://github.com/dani-uiu/rplan/blob/main/LICENSE","isAccessibleForFree":true,"inLanguage":["en","es"],"image":"https://rplan.daniui.dev/media/og-es.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <div class="wrap bar-top">
+    <a class="mark" href="/es/"><img src="/favicon.svg" width="30" height="30" alt="">rplan</a>
+    <nav aria-label="Secciones">
+      <a href="#when">Fechas</a><a href="#people">Equipo</a><a href="#files">Archivos</a><a href="#compare">Comparación</a><a href="https://github.com/dani-uiu/rplan/blob/main/docs/guide/getting-started.es.md">Guía</a><a href="https://github.com/dani-uiu/rplan">Código</a>
+    </nav>
+    <a class="lang" href="/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="start">
+  <div class="wrap">
+    <h1>Planea tu proyecto y&nbsp;entiende cada&nbsp;fecha.</h1>
+    <div class="hero-side">
+      <p>rplan es un programa para planear proyectos con un diagrama de Gantt. Calcula las fechas, te muestra qué tareas deciden la entrega y te propone cómo recuperar un atraso.</p>
+      <div class="go">
+        <a class="btn main" href="/app/">Usar rplan gratis</a>
+        <a class="btn" href="/app/?sample">Ver un ejemplo</a>
+      </div>
+      <p class="fine">Funciona en tu navegador, sin crear cuenta ni instalar nada.
+{{if onsale}}
+        También hay una aplicación de escritorio para Windows, macOS y Linux, en un pago único.
+{{else}}
+        También hay una aplicación de escritorio para Windows, macOS y Linux. Sus instaladores serán de pago y aún no están a la venta; mientras tanto, puedes <a href="https://github.com/dani-uiu/rplan/blob/main/README.es.md#compilarlo">compilarla tú</a> sin costo.
+{{end}}
+      </p>
+    </div>
+  </div>
+  <div class="wrap shot">{{hero | rplan con el plan de la remodelación de una biblioteca: una tabla de tareas a la izquierda y, a la derecha, sus barras, con la ruta crítica en naranja. La línea de arriba dice que termina el martes 20 de abril, 3 días después de la línea base.}}</div>
+</section>
+
+{{if video}}
+<section class="wrap video" id="video" aria-label="rplan en un minuto">
+  <video controls preload="none" poster="/media/film-es.jpg" width="1920" height="1080"><source src="/media/film-es.mp4" type="video/mp4"></video>
+</section>
+{{end}}
+
+<section class="wrap say" id="when">
+  <div class="text">
+    <h2>Promete una fecha que sí puedes cumplir</h2>
+    <p class="lead">rplan simula tu proyecto 2,000 veces y calcula qué probabilidad tienes de llegar a la fecha límite.</p>
+    <p>Puedes darle a cada tarea una duración optimista, una probable y una pesimista, o usar un margen general para todo el plan. El resultado se lee de un vistazo: la probabilidad de terminar a tiempo y la fecha que conviene prometer.</p>
+    <p>También te señala las tareas que más pueden mover la entrega, para que las cuides primero.</p>
+  </div>
+  <figure class="big">{{pic risk | La pregunta «¿Qué tan probable es terminar a tiempo?», respondida: un gráfico de cuántas veces termina cada día, la probabilidad de cumplir la fecha límite y las tareas que la deciden.}}</figure>
+</section>
+
+<section class="wrap say turn" id="why">
+  <figure class="narrow">{{pic why | El panel «¿Por qué esta fecha?» de la tarea Pintura: empieza el martes 16 de marzo porque espera a Muros y techo, que espera a Calefacción y ventilación. No tiene margen.}}</figure>
+  <div class="text">
+    <h2>Descubre por qué una tarea cae en esa fecha</h2>
+    <p class="lead">Selecciona una tarea y presiona <kbd>W</kbd>. rplan te explica por qué empieza ese día.</p>
+    <p>Tal vez espera a otra tarea, a una persona que está de vacaciones, a que pase un día festivo o a una fecha que alguien fijó. rplan recorre toda la cadena hasta encontrar el origen.</p>
+    <p>También te dice qué tendría que cambiar para empezar antes y cuántos días puede atrasarse sin afectar la entrega.</p>
+  </div>
+</section>
+
+<section class="move" id="move">
+  <div class="wrap">
+    <div class="head">
+      <h2>Mueve una tarea y el plan se ajusta solo</h2>
+      <p class="lead">Pruébalo aquí: arrastra una barra. Las tareas que dependen de ella se recorren, los fines de semana no cuentan y la ruta crítica se actualiza al momento.</p>
+    </div>
+    <div id="mini" class="mini">
+      {{mini}}
+      <p id="mini-live" class="hidden" role="status"></p>
+      <div class="mini-foot"><p>Arrastra una barra para moverla, o jala su borde derecho para alargarla. Con el teclado, usa <kbd>Tab</kbd> para elegir una barra, <kbd>←</kbd> <kbd>→</kbd> para moverla y <kbd>Mayús</kbd> con las flechas para alargarla.</p><button type="button" class="btn" id="mini-reset" disabled>Restablecer</button></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Se usa como Excel</dt><dd>Muévete con las flechas, confirma con <kbd>Enter</kbd> y rellena hacia abajo. También puedes pegar una tabla completa.</dd></div>
+      <div><dt>Te pregunta antes de cambiar un vínculo</dt><dd>Si mueves una tarea que depende de otra, tú decides si conservas el vínculo o fijas la fecha.</dd></div>
+      <div><dt>Todo se puede deshacer</dt><dd>El historial guarda versiones anteriores del plan y te muestra qué cambiaría si regresas a una de ellas.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap wide" id="people">
+  <div class="head">
+    <h2>Reparte el trabajo sin sobrecargar a nadie</h2>
+    <p class="lead">Ve las tareas, los días libres y el tiempo disponible de cada persona. Arrastra una tarea a alguien más y, antes de soltarla, sabrás si le alcanza el tiempo y si cambia la fecha de entrega.</p>
+  </div>
+  <figure>{{pic people | El planificador: una franja para cada una de cinco personas, con sus tareas como barras. Mateo aparece con sobrecarga 3 días, donde dos tareas coinciden.}}</figure>
+</section>
+
+<section class="wrap say" id="better">
+  <div class="text">
+    <h2>Compara soluciones antes de decidir</h2>
+    <p class="lead">Cuando hay un problema, rplan prueba varias soluciones y te muestra cómo quedarían la fecha de entrega, el costo y la carga de cada persona.</p>
+    <p>Si alguien tiene demasiado trabajo, rplan puede redistribuir las tareas. Verás cuáles se mueven, y cuántos días, antes de aceptar.</p>
+    <p>También puedes crear escenarios: copias del plan para probar una idea, como contratar a otro pintor. Si te convence, la aplicas al plan.</p>
+  </div>
+  <div class="pair">
+    <figure>{{pic leveling | Vista previa de la redistribución: el proyecto terminaría 3 días después y nadie quedaría con sobrecarga. Se mueven cinco tareas.}}</figure>
+    <figure>{{pic compare | Un escenario llamado «Dos pintores» junto al plan: termina 2 días antes y cuesta $560 más, con las diez tareas que se mueven.}}</figure>
+  </div>
+</section>
+
+<section class="wrap wide" id="files">
+  <div class="head">
+    <h2>Trae los proyectos que ya tienes</h2>
+    <p class="lead">Abre archivos de Microsoft Project (XML), ProjectLibre, Excel, Primavera P6 y GanttProject. Antes de importar ves una vista previa, y rplan te avisa si algo no se puede conservar.</p>
+  </div>
+  <div class="files">
+    <figure>{{pic import | Importación de la hoja de cálculo de un contratista: rplan reconoció sus siete columnas y muestra las tareas en un gráfico pequeño antes de traerlas.}}</figure>
+    <div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Formatos de archivo"><table>
+      <thead><tr><th scope="col">Formato</th><th scope="col">Abre</th><th scope="col">Guarda</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">XML de Microsoft Project</th><td>Sí</td><td>Sí</td></tr>
+        <tr><th scope="row">ProjectLibre <code>.pod</code></th><td>Sí</td><td>Como XML, que ProjectLibre abre</td></tr>
+        <tr><th scope="row">Excel <code>.xlsx</code>, CSV</th><td>Sí</td><td>Sí</td></tr>
+        <tr><th scope="row">Primavera P6 <code>.xer</code></th><td>Sí</td><td>Sí</td></tr>
+        <tr><th scope="row">GanttProject <code>.gan</code></th><td>Sí</td><td>Sí</td></tr>
+        <tr><th scope="row">PDF, página web, imagen</th><td>No</td><td>Sí</td></tr>
+        <tr><th scope="row">Calendario <code>.ics</code>, Markdown, Mermaid</th><td>No</td><td>Sí</td></tr>
+        <tr><th scope="row">Microsoft Project <code>.mpp</code></th><td>No (ver abajo)</td><td>No</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><strong>¿Tu archivo es .mpp?</strong> rplan no puede abrirlo directamente. En Microsoft Project, guárdalo como XML (Archivo, Guardar como) y abre ese archivo aquí. Si no tienes Project, ábrelo con ProjectLibre, que es gratuito, y guárdalo como .pod.</p>
+    </div>
+  </div>
+</section>
+
+<section class="private" id="private">
+  <div class="wrap">
+    <h2>Tus proyectos son privados</h2>
+    <p class="lead">No hay cuentas ni rastreo, y tus proyectos no se suben a ningún servidor.</p>
+    <dl class="facts">
+      <div><dt>En el navegador</dt><dd>Todo se calcula en tu equipo. Tus proyectos se guardan en el navegador o en un archivo de tu disco, como prefieras.</dd></div>
+      <div><dt>En la computadora</dt><dd>Cada proyecto es un archivo en la carpeta que tú elijas.</dd></div>
+      <div><dt>Al compartir</dt><dd>Envías un archivo o un enlace. El enlace lleva el plan completo, en una parte que no se manda a ningún servidor. Quien lo tenga puede verlo.</dd></div>
+      <div><dt>Sin internet</dt><dd>La aplicación no necesita conexión. La versión web tampoco, después de la primera visita.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap wide" id="text">
+  <div class="head">
+    <h2>Tus datos no quedan atrapados en un programa</h2>
+    <p class="lead">Cada proyecto es un archivo de texto con una línea por tarea. Puedes abrirlo con cualquier editor, guardarlo en Git y ver exactamente qué cambió.</p>
+  </div>
+  <div class="codes">
+    <figure><pre tabindex="0"><code>$ git diff biblioteca.plan
+<span class="ctx">   task 11 | Muros y techo | 8d | 9,10 | Mateo</span>
+<span class="del">-  task 12 | Pintura | 5d | 11 | Elena</span>
+<span class="add">+  task 12 | Pintura | 3d | 11 | Elena, Mateo</span>
+<span class="ctx">   task 13 | Piso de roble | 5d | 12 | Mateo</span></code></pre><figcaption>Un cambio en el plan, visto en Git.</figcaption></figure>
+    <figure><pre tabindex="0"><code>$ rplan compare antes.plan biblioteca.plan
+Finish       2027-04-20 → 2027-04-16  (-2d)
+
+$ rplan risk biblioteca.plan --by 2027-04-26
+80% sure by 2027-04-26  (the plan says 2027-04-20; 20% sure)
+
+$ rplan check biblioteca.plan &amp;&amp; echo "a tiempo"</code></pre><figcaption>rplan también funciona en la terminal (en inglés). Con <code>--json</code> obtienes los datos para tus scripts, y <code>check</code> marca error si no se cumple una fecha límite.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap wide" id="compare">
+  <div class="head">
+    <h2>rplan y otros programas</h2>
+    <p class="lead">Información de los sitios oficiales al 23 de diciembre de 2026. Si algo cambió, <a href="https://github.com/dani-uiu/rplan/issues">avísanos</a>.</p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparación"><table class="cmp">
+    <thead><tr><td></td><th scope="col">rplan</th><th scope="col">Microsoft Project<br><small>escritorio</small></th><th scope="col">ProjectLibre<br><small>Desktop</small></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Precio</th><td>Gratis en el navegador; instaladores de pago, aún no a la venta</td><td><a href="https://www.microsoft.com/en-us/microsoft-365/p/project-standard-2024/cfq7ttc0prmx">US$679.99 una sola vez</a> por Standard 2024 en un PC, o <a href="https://www.microsoft.com/en-us/microsoft-365/planner/project-plan-3">US$30 al mes por usuario</a> (precios de EE. UU.)</td><td>Gratis</td></tr>
+      <tr><th scope="row">Licencia</th><td><a href="https://github.com/dani-uiu/rplan/blob/main/LICENSE">Código disponible</a></td><td>Propietaria</td><td><a href="https://sourceforge.net/projects/projectlibre/">Código abierto: CPAL 1.0</a></td></tr>
+      <tr><th scope="row">Funciona en</th><td>Windows, macOS, Linux y en un navegador</td><td><a href="https://www.microsoft.com/en-us/microsoft-365/p/project-standard-2024/cfq7ttc0prmx">Windows</a></td><td><a href="https://sourceforge.net/projects/projectlibre/">Windows, macOS, Linux</a>, <a href="https://projectlibre.com/projectlibre-documentation/overview/">con Java</a></td></tr>
+      <tr><th scope="row">Su archivo</th><td>Texto, <code>.plan</code></td><td><a href="https://support.microsoft.com/en-us/office/file-formats-supported-by-project-desktop-face808f-77ab-4fce-9353-14144ba1b9ae"><code>.mpp</code></a></td><td><a href="https://projectlibre.com/projectlibre-documentation/overview/"><code>.pod</code></a></td></tr>
+      <tr><th scope="row">Abre <code>.mpp</code></th><td>No, solo su XML</td><td>Sí</td><td><a href="https://projectlibre.com/">Sí</a></td></tr>
+      <tr><th scope="row">XML de Microsoft Project</th><td>Abre y guarda</td><td><a href="https://support.microsoft.com/en-us/office/file-formats-supported-by-project-desktop-face808f-77ab-4fce-9353-14144ba1b9ae">Abre y guarda</a></td><td><a href="https://projectlibre.com/projectlibre-documentation/overview/">Abre y guarda</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="other">
+    <h3>Cuándo te conviene otro programa</h3>
+    <ul>
+      <li>Si intercambias archivos <code>.mpp</code> todos los días.</li>
+      <li>Si varias personas necesitan editar el mismo plan al mismo tiempo. En rplan edita una persona a la vez; si el archivo cambió mientras tanto, te avisa antes de sobrescribirlo.</li>
+      <li>Si tu empresa necesita un contrato de soporte o un servidor central de proyectos.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap faq" id="faq">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    <details><summary>¿Es gratis?</summary><p>La versión web es completa y gratis, también para uso comercial. El código está a la vista y puedes compilar la aplicación de escritorio para ti o tu trabajo sin costo. Los instaladores listos para usar serán de pago.</p></details>
+    <details><summary>¿Necesito saber de administración de proyectos?</summary><p>No. Escribe las tareas, cuántos días toma cada una y cuál va antes de cuál. rplan calcula las fechas. La <a href="https://github.com/dani-uiu/rplan/blob/main/docs/guide/getting-started.es.md">guía para empezar</a> toma unos diez minutos.</p></details>
+    <details><summary>¿Qué pasa si borro los datos del navegador?</summary><p>Se borran también los proyectos que solo estén ahí, así que guarda una copia; rplan te lo recuerda. Puedes descargar un proyecto, bajar todos en un zip o, en Edge y Chrome, mantener uno sincronizado con un archivo de tu disco.</p></details>
+    <details><summary>¿Sirve para proyectos grandes?</summary><p>Sí. Con 2,000 tareas, actualizar la pantalla toma entre 30 y 50 milisegundos en la laptop donde se desarrolla.</p></details>
+    <details><summary>¿Las fechas son iguales a las de Microsoft Project?</summary><p>Muchas veces sí, pero no siempre. Los vínculos, las restricciones y los calendarios significan lo mismo, y algunas reglas cambian; por ejemplo, cuando varias personas con horarios distintos comparten una tarea. Al importar, rplan te muestra qué tareas quedaron en otra fecha. <a href="https://github.com/dani-uiu/rplan/blob/main/docs/API.md#how-dates-are-worked-out">Las diferencias están documentadas (en inglés)</a>.</p></details>
+    <details><summary>¿Funciona en el celular?</summary><p>Sí, desde el navegador. En una pantalla chica, lo más cómodo es usar el Resumen, el Tablero y el Calendario.</p></details>
+    <details><summary>¿En qué idiomas está?</summary><p>En español y en inglés.</p></details>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <div class="wrap">
+    <h2>Empieza con una plantilla</h2>
+    <p class="lead">Cada una trae tareas, vínculos y personas de ejemplo. Cambia los nombres y las fechas, y ya tienes un plan.</p>
+    <ul class="tpl">
+      <li><a href="/app/?template=website">Sitio web</a></li><li><a href="/app/?template=software">Desarrollo de software</a></li><li><a href="/app/?template=renovation">Remodelación</a></li><li><a href="/app/?template=event">Evento</a></li><li><a href="/app/?template=campaign">Lanzamiento de producto</a></li><li><a href="/app/?template=thesis">Tesis</a></li><li><a href="/app/?template=move">Mudanza de oficina</a></li><li><a href="/app/?template=onboarding">Nuevo integrante del equipo</a></li><li><a href="/app/?new">Proyecto en blanco</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="wrap foot">
+  <p class="mark"><img src="/favicon.svg" width="24" height="24" alt="">rplan {{version}}</p>
+  <nav aria-label="Más sobre rplan">
+    <a href="https://github.com/dani-uiu/rplan">Código fuente</a>
+    <a href="https://github.com/dani-uiu/rplan/blob/main/docs/guide/getting-started.es.md">Guía</a>
+    <a href="https://github.com/dani-uiu/rplan/blob/main/CHANGELOG.md">Novedades</a>
+    <a href="https://github.com/dani-uiu/rplan/issues">Reportar un problema</a>
+    <a href="https://github.com/dani-uiu/rplan/blob/main/SECURITY.md">Seguridad</a>
+    <a href="https://github.com/dani-uiu/rplan/blob/main/LICENSE">Licencia</a>
+    <a href="/" hreflang="en" lang="en">English</a>
+  </nav>
+  <p class="legal">Microsoft Project, Excel, Primavera, ProjectLibre y GanttProject son marcas de sus respectivos dueños. rplan no está afiliado a ellos. Este sitio no usa cookies.</p>
+</footer>
+<div class="offer" id="offer" lang="en" hidden><a href="/" hreflang="en">This page is also in English</a><button type="button">Stay in Spanish</button></div>
+</body>
+</html>

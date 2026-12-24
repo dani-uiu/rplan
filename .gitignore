@@ -1,0 +1,13 @@
+/target/
+*.tmp
+ui-shots/
+CLAUDE.md
+demo.plan
+gantt.html
+leveled.plan
+.claude/
+.rplan-history/
+.rplan-trash/
+/web/dist/
+# The film of the site: too heavy for the repository (docs/WEB.md).
+/web/static/media/film-*

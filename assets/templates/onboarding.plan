@@ -1,0 +1,31 @@
+project Onboarding of a new hire == Nuevo integrante del equipo
+# The first 90 days, prepared before day one == Los primeros 90 días, preparados antes del primer día
+resource Manager == Jefe directo
+resource People team == Recursos Humanos
+resource IT == Sistemas
+resource Buddy == Acompañante
+resource New hire == Nuevo integrante
+task 1 | Before day one == Antes del primer día |
+  task 2 | Contract and paperwork == Contrato y documentos | 3d | | People team
+  task 3 | Computer, accounts and access == Equipo, cuentas y accesos | 4d | 2SS+1d | IT
+  task 4 | Plan the first month == Planear el primer mes | 2d | | Manager[50%]
+  task 5 | Choose a buddy and tell the team == Elegir acompañante y avisar al equipo | 1d | 4 | Manager[50%]
+  task 6 | Welcome message with practical details == Mensaje de bienvenida con datos prácticos | 1h | 2,5 | People team
+  task 7 | First day == Primer día | 0 | 3,6
+task 8 | First week == Primera semana |
+  task 9 | Welcome, tour and tools == Bienvenida, recorrido y herramientas | 1d | 7 | New hire,Buddy[50%]
+  task 10 | Policies, safety and benefits == Políticas, seguridad y beneficios | 1d | 9 | New hire,People team[50%]
+  task 11 | Meet the team and key people == Conocer al equipo y a personas clave | 2d | 10 | New hire
+  task 12 | Goals for 30, 60 and 90 days == Metas a 30, 60 y 90 días | 1d | 11 | New hire,Manager[50%]
+task 13 | First month == Primer mes |
+  task 14 | Learn the product and customers == Conocer el producto y los clientes | 5d | 12 | New hire
+  task 15 | Work next to the buddy == Trabajar junto al acompañante | 5d | 14 | New hire,Buddy[30%]
+  task 16 | First task of their own == Primera tarea propia | 5d | 15 | New hire
+  task 17 | 30-day conversation == Conversación de los 30 días | 1h | 16 | New hire,Manager
+task 18 | Second and third month == Segundo y tercer mes |
+  task 19 | First project with help == Primer proyecto con apoyo | 20d | 17 | New hire
+  task 20 | 60-day conversation and feedback == Conversación de los 60 días y retroalimentación | 1h | 19 | New hire,Manager
+  task 21 | Work independently == Trabajar por su cuenta | 18d | 20 | New hire
+  task 22 | 90-day review == Evaluación de los 90 días | 2h | 21 | New hire,Manager
+  task 23 | Welcome survey == Encuesta de bienvenida | 1h | 22 | New hire,People team
+  task 24 | Onboarding complete == Integración completa | 0 | 23

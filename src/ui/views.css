@@ -1,0 +1,34 @@
+/* rplan — Network and WBS. */
+.net{position:relative}
+.node,.wnode{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:var(--card-r);cursor:pointer}
+.node:hover,.wnode:hover{border-color:var(--ctl)}
+.node.sel,.wnode.sel{outline:2px solid var(--acc);outline-offset:2px}
+.node{width:210px;padding:10px 12px}
+.node.c{border-color:var(--crit);box-shadow:inset 3px 0 0 var(--crit)}
+.node h4{margin:0 0 6px;font-size:13px;display:flex;gap:6px;align-items:center}
+.node h4 span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node h4 small{color:var(--dim);font-weight:400;font-size:12px}
+.node .grp{font-size:12px;color:var(--mut);margin:-4px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .g{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;font-size:11px;color:var(--mut)}
+.node .g span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .g b{color:var(--fg);font-weight:400;font-size:12px}.node .g b.bad{color:var(--err)}
+.node .g svg.i{width:14px;height:14px;color:var(--good)}
+.pb{height:3px;background:var(--line);margin-top:8px}.pb>div{height:100%;background:var(--bar)}
+:root[data-style=mono] .pb>div{background:var(--fg)}
+.nedge{fill:none;stroke:var(--link);stroke-width:1.25}.nedge.c{stroke:var(--crit);stroke-width:1.75}
+.wnode{width:170px;padding:7px 10px;font-size:12px}
+.wnode b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.wnode small{color:var(--mut);display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wnode small.wnum{display:flex;align-items:center;gap:4px}
+.wnode .pb{margin-top:6px}
+.wnode.s{background:var(--panel2)}.wnode.s b{font-weight:650}
+/* One colour per outline level (cycles after six). */
+.lv0{--lvc:var(--lv0)}.lv1{--lvc:var(--lv1)}.lv2{--lvc:var(--lv2)}.lv3{--lvc:var(--lv3)}.lv4{--lvc:var(--lv4)}.lv5{--lvc:var(--lv5)}
+.wnode[class*="lv"]{border-top:3px solid var(--lvc)}
+.wnode[class*="lv"] .wnum{color:var(--lvc);font-weight:650}.wnode[class*="lv"] .pb>div{background:var(--lvc)}
+.wnode.c{border-color:var(--crit)}
+.wcrit{color:var(--crit-text)}.wcrit svg.i{width:12px;height:12px}
+.wnode .bad{color:var(--err);font-weight:550}
+.wedge{fill:none;stroke:var(--link);stroke-width:1.25}
+.wlegend{position:absolute;left:220px;top:28px;display:flex;gap:12px;font-size:12px;color:var(--mut);z-index:1;white-space:nowrap}
+.wlegend span{display:flex;align-items:center;gap:6px}.wlegend i{width:10px;height:10px;border-radius:2px;background:var(--lvc)}

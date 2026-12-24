@@ -1,0 +1,6 @@
+Task Name,Duration,Start,Finish,Predecessors,% Complete,Status,Assigned To,Comments
+Event,,11/09/26,11/27/26,,0.4,In Progress,,
+    Venue,5d,11/09/26,11/13/26,,1,Complete,ana@example.com,
+    Catering,3d,11/16/26,11/18/26,2,0.25,In Progress,bo@example.com,Ask for a vegan menu
+    Invitations,1w,11/16/26,11/20/26,2FS,0,Not Started,ana@example.com,
+    Rehearsal,2d,11/26/26,11/27/26,"3, 4FS +3d",0,Not Started,,

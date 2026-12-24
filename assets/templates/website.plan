@@ -1,0 +1,32 @@
+project Website launch == Lanzamiento de un sitio web
+# A new site, from the first meeting to the week after going live == Un sitio nuevo, desde la primera reunión hasta la semana después de publicarlo
+resource Project lead == Líder del proyecto
+resource Designer == Diseño
+resource Developer == Desarrollo
+resource Writer == Redacción
+resource Client == Cliente
+task 1 | Discovery == Definición |
+  task 2 | Kickoff meeting == Reunión de arranque | 1d | | Project lead,Client
+  task 3 | Goals, audience and competitors == Objetivos, público y competencia | 3d | 2 | Project lead
+  task 4 | Site map and page list == Mapa del sitio y lista de páginas | 2d | 3 | Designer
+  task 5 | Scope approved == Alcance aprobado | 0 | 4
+task 6 | Design == Diseño visual |
+  task 7 | Wireframes == Bocetos de las páginas | 4d | 5 | Designer
+  task 8 | Visual design == Diseño final | 6d | 7 | Designer
+  task 9 | Client review == Revisión del cliente | 2d | 8 | Client
+  task 10 | Design approved == Diseño aprobado | 0 | 9
+task 11 | Content == Contenido |
+  task 12 | Write the texts == Escribir los textos | 8d | 5 | Writer
+  task 13 | Photos and illustrations == Fotos e ilustraciones | 4d | 10 | Designer
+  task 14 | Proofread and translate == Corregir y traducir | 3d | 12 | Writer
+task 15 | Build == Desarrollo del sitio |
+  task 16 | Hosting, domain and test site == Alojamiento, dominio y sitio de pruebas | 1d | 5 | Developer
+  task 17 | Page templates == Plantillas de las páginas | 6d | 10,16 | Developer
+  task 18 | Forms, search and analytics == Formularios, buscador y analítica | 3d | 17 | Developer
+  task 19 | Load the content == Cargar el contenido | 3d | 13,14,17 | Writer
+task 20 | Launch == Publicación |
+  task 21 | Test on phones and browsers == Probar en celulares y navegadores | 3d | 18,19 | Project lead
+  task 22 | Fix what the tests found == Corregir lo encontrado | 2d | 21 | Developer
+  task 23 | Final approval == Aprobación final | 1d | 22 | Client
+  task 24 | Site live == Sitio publicado | 0 | 23
+  task 25 | Watch and adjust the first week == Vigilar y ajustar la primera semana | 5d | 24 | Developer[50%]

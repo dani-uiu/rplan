@@ -1,0 +1,39 @@
+/* rplan — colours, sizes and the chart styles. Names and values come from docs/DESIGN.md. */
+:root{
+  --bg:#F1F3F4;--panel:#FFFFFF;--panel2:#F7F8F9;--panel3:#E9EDEF;--line:#D9DFE3;--line2:#E7EBEE;--ctl:#7C8891;
+  --fg:#12181D;--mut:#4E5A64;--dim:#626E78;--acc:#0B6776;--acc-ink:#FFFFFF;
+  --bar:#1A7F8F;--bar-done:#0C5563;--crit:#C8460C;--crit-done:#8F2F06;--crit-text:#B23D08;
+  --err:#B5123A;--warn:#855500;--good:#1B7340;
+  --shadow:0 8px 28px rgba(18,24,29,.16),0 1px 3px rgba(18,24,29,.1);--scrim:rgba(18,24,29,.42);
+  color-scheme:light;
+  --font:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+  /* made from the tokens above */
+  --sel:color-mix(in srgb,var(--acc) 11%,transparent);--off:color-mix(in srgb,var(--fg) 3.5%,transparent);--hatch:color-mix(in srgb,var(--fg) 9%,transparent);
+  --link:var(--ctl);--sum:var(--fg);--ms:var(--fg);--base:color-mix(in srgb,var(--ctl) 75%,var(--panel));--err-bg:color-mix(in srgb,var(--err) 10%,var(--panel));--warn-bg:color-mix(in srgb,var(--warn) 10%,var(--panel));--good-bg:color-mix(in srgb,var(--good) 10%,var(--panel));--crit-bg:color-mix(in srgb,var(--crit) 11%,var(--panel));
+  /* bars: what the chart styles change */
+  --bar-ink:#fff;--crit-ink:#fff;--bar-h:18px;--bar-r:3px;--bar-bd:none;--crit-bd:none;--prog-y:0px;--card-r:6px;
+  --lv0:#0B6776;--lv1:#3C6FA8;--lv2:#7A5FA6;--lv3:#8A6A1F;--lv4:#A34672;--lv5:#4C7A3D;
+  --t:140ms ease-out;--r1:4px;--r2:6px;--r3:10px;
+}
+:root[data-theme="dark"]{
+  --bg:#0D1113;--panel:#14191C;--panel2:#1A2024;--panel3:#242C31;--line:#2C363C;--line2:#20282D;--ctl:#66747E;
+  --fg:#E7ECEF;--mut:#A3B0B9;--dim:#8795A0;--acc:#4DBDCD;--acc-ink:#04252B;
+  --bar:#1D7F8F;--bar-done:#0F4F5A;--crit:#C94F14;--crit-done:#7E2C07;--crit-text:#FF9A66;
+  --err:#FF7A90;--warn:#F0B64A;--good:#55C78E;
+  --shadow:0 10px 32px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03);--scrim:rgba(0,0,0,.6);
+  --lv0:#4DBDCD;--lv1:#7FAEE0;--lv2:#B49BDD;--lv3:#D2AF5C;--lv4:#E08AB0;--lv5:#8FC07D;
+  color-scheme:dark;
+}
+
+/* ---------- chart styles. Modern, above, is the default ---------- */
+/* Corporate: navy and steel, square corners. */
+:root[data-style="corporate"]{--font:"Segoe UI","Helvetica Neue",Arial,sans-serif;--acc:#1F4E79;--bar:#2F6DB5;--bar-done:#1B4678;--crit:#B8372A;--crit-done:#7A2018;--crit-text:#A93226;--bar-r:1px;--bar-h:16px;--card-r:2px;--ms:#1F3A5F;--sum:#1F3A5F;--lv0:#1F4E79;--lv1:#2E75B6;--lv2:#4F7F9E;--lv3:#6A7678;--lv4:#8A6238;--lv5:#5A7520}
+:root[data-style="corporate"][data-theme="dark"]{--acc:#7FB0E6;--acc-ink:#0B1D30;--bar:#3A74B8;--bar-done:#214873;--crit:#C24A3C;--crit-text:#FF9C8E;--ms:#C6D8EC;--sum:#C6D8EC;--lv0:#7FB0E6;--lv1:#5F9AD8;--lv2:#8DBBD0;--lv3:#A9B4B6;--lv4:#D0A878;--lv5:#A9C46A}
+/* Classic: a desktop scheduler. Thin outlined pale bars with a narrow dark progress line. */
+:root[data-style="classic"]{--font:"Segoe UI",Tahoma,Arial,sans-serif;--acc:#2B579A;--bar:#8DB3E2;--bar-done:#1F3864;--crit:#F08C8C;--crit-done:#8B1A1A;--crit-text:#B02020;--bar-ink:#000;--crit-ink:#000;--bar-r:0px;--bar-h:12px;--bar-bd:inset 0 0 0 1px #3F6FAE;--crit-bd:inset 0 0 0 1px #B02020;--prog-y:4px;--card-r:0px;--lv0:#2B579A;--lv1:#3F6BB8;--lv2:#4B7F2C;--lv3:#B2560F;--lv4:#7030A0;--lv5:#6B6B6B}
+:root[data-style="classic"][data-theme="dark"]{--acc:#8DB3E2;--acc-ink:#0B1D30;--bar:#446DA8;--bar-done:#DFE9F7;--crit:#C96060;--crit-done:#FFE3E3;--crit-text:#FF9E9E;--bar-ink:#fff;--crit-ink:#fff;--bar-bd:inset 0 0 0 1px #9DBBE6;--crit-bd:inset 0 0 0 1px #F0A8A8;--lv0:#8DB3E2;--lv1:#7C9FDC;--lv2:#96C47A;--lv3:#E8A06A;--lv4:#C49AE0;--lv5:#B5B5B5}
+/* Executive: graphite, with one accent for what is critical. */
+:root[data-style="executive"]{--font:"Segoe UI","Helvetica Neue",Arial,sans-serif;--acc:#34495E;--bar:#5F6F80;--bar-done:#3A4754;--crit:#A93226;--crit-done:#6E1C14;--crit-text:#A93226;--bar-r:3px;--bar-h:14px;--card-r:4px;--ms:#2C3E50;--sum:#2C3E50;--lv0:#2C3E50;--lv1:#566573;--lv2:#6C7884;--lv3:#A93226;--lv4:#7D6608;--lv5:#3F6B5B}
+:root[data-style="executive"][data-theme="dark"]{--acc:#A9BACB;--acc-ink:#17212B;--bar:#667686;--bar-done:#3E4A56;--crit:#BC473A;--crit-text:#FF9C8E;--ms:#C9D1D9;--sum:#C9D1D9;--lv0:#A9BACB;--lv1:#8F9DAA;--lv2:#B8C1CA;--lv3:#E08377;--lv4:#CDB65A;--lv5:#8FBDAA}
+/* Black and white: critical is solid, the rest outlined, done is hatched. */
+:root[data-style="mono"]{--font:"Segoe UI",Arial,sans-serif;--acc:var(--fg);--acc-ink:var(--panel);--bar:var(--panel);--bar-done:repeating-linear-gradient(-45deg,var(--ctl) 0 1px,var(--panel) 1px 5px);--crit:var(--fg);--crit-done:var(--mut);--crit-text:var(--fg);--err:var(--fg);--warn:var(--fg);--good:var(--fg);--bar-ink:var(--fg);--crit-ink:var(--panel);--bar-r:0px;--bar-h:16px;--bar-bd:inset 0 0 0 1.5px var(--fg);--card-r:0px;--lv0:var(--fg);--lv1:var(--mut);--lv2:var(--dim);--lv3:var(--ctl);--lv4:var(--mut);--lv5:var(--dim)}

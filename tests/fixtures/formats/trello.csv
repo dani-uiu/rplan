@@ -1,0 +1,4 @@
+Card ID,Card Name,Card URL,Card Description,Labels,Members,Due Date,Attachment Count,Checklist Item Total Count,Board Name,List Name,Archived
+64f0,Book room,https://example.com/c/1,For 40 people,urgent (red),ana,2026-11-13T17:00:00.000Z,0,0,Party,To Do,false
+64f1,Order cake,https://example.com/c/2,,,"ana, bo",2026-11-17T17:00:00.000Z,1,3,Party,To Do,false
+64f2,Send invites,https://example.com/c/3,,,bo,,0,0,Party,Done,false

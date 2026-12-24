@@ -1,0 +1,63 @@
+[package]
+name = "rplan"
+version = "0.2.1"
+edition = "2021"
+description = "Fast, plain-text project scheduler: critical path, Gantt, resource load"
+license-file = "LICENSE"
+publish = false
+repository = "https://github.com/dani-uiu/rplan"
+
+# The browser version of the engine; `cargo build` alone doesn't build it (see web/build.mjs).
+[workspace]
+members = ["web"]
+default-members = ["."]
+exclude = ["vendor"]
+
+[lib]
+name = "rplan"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rplan"
+path = "src/main.rs"
+test = false
+doc = false
+
+[dependencies]
+
+# A native app window (WebView2 on Windows, WKWebView on macOS). Linux uses the browser.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+wry = { version = "0.57", default-features = false, features = ["os-webview"] }
+tao = { version = "0.37", default-features = false, features = ["rwh_06"] }
+
+# File dialogs, the registry, shortcuts and the title bar. The same crate wry and tao already bring.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Console", "Win32_System_Registry", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }
+
+# The macOS menu bar (Edit menu for copy/paste, Quit, Window).
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = { version = "0.17", default-features = false }
+# File panels; also already part of wry and tao.
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSOpenPanel", "NSPanel", "NSResponder", "NSSavePanel", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSURL"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+
+# Windows Smart App Control judges each new unsigned binary separately and
+# sometimes blocks the unoptimized test binary; these settings get past it here.
+[profile.test]
+opt-level = 1
+codegen-units = 4
+
+[patch.crates-io]
+webview2-com-sys = { path = "vendor/webview2-com-sys" }
+
+# Small matters more than fast for something that is downloaded.
+[profile.web]
+inherits = "release"
+opt-level = "z"
+codegen-units = 1
+panic = "abort"
+strip = true

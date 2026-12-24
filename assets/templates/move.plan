@@ -1,0 +1,37 @@
+project Office move == Mudanza de oficina
+# Lease, works, network and people, without stopping the business == Contrato, obras, red y personas, sin detener el trabajo
+resource Move lead == Líder de la mudanza
+resource IT == Sistemas
+resource Facilities == Servicios generales
+resource Contractor == Contratista
+resource Movers == Empresa de mudanzas
+resource Communication == Comunicación
+task 1 | Decide == Decidir |
+  task 2 | Needs, headcount and budget == Necesidades, número de personas y presupuesto | 4d | | Move lead
+  task 3 | Visit and compare offices == Visitar y comparar oficinas | 10d | 2 | Move lead
+  task 4 | Negotiate the lease == Negociar el contrato | 5d | 3 | Move lead
+  task 5 | Lease signed == Contrato firmado | 0 | 4
+task 6 | New office == Oficina nueva |
+  task 7 | Floor plan == Distribución de espacios | 5d | 5 | Facilities
+  task 8 | Works and painting == Obras y pintura | 15d | 7 | Contractor
+  task 9 | Order internet and phones == Pedir internet y teléfonos | 1d | 5 | IT
+  task 10 | Internet line installed == Internet instalado | 20d | 9 |
+  task 11 | Order furniture == Pedir muebles | 2d | 7 | Facilities
+  task 12 | Network, Wi-Fi and access control == Red, Wi-Fi y control de acceso | 4d | 8,10 | IT
+  task 13 | Install furniture == Instalar muebles | 3d | 8,11FS+15d | Facilities
+  task 14 | Office ready == Oficina lista | 0 | 12,13
+task 15 | Prepare == Preparar |
+  task 16 | Hire the movers == Contratar la mudanza | 5d | 11 | Facilities
+  task 17 | Tell the team and set the dates == Informar al equipo y fijar fechas | 2d | 5 | Communication
+  task 18 | Inventory and clear-out == Inventario y depuración | 5d | 16 | Facilities
+  task 19 | Change of address: clients, bank, tax == Cambio de dirección: clientes, bancos, impuestos | 5d | 17 | Communication
+  task 20 | Pack and label == Empacar y etiquetar | 2d | 14,18 | Movers,Facilities
+task 21 | Move == Mudanza |
+  task 22 | Back up and shut down systems == Respaldar y apagar sistemas | 4h | 20 | IT
+  task 23 | Moving day == Día de la mudanza | 1d | 22,19 | Movers,Facilities
+  task 24 | Connect and test every desk == Conectar y probar cada lugar | 1d | 23 | IT
+  task 25 | Open in the new office == Apertura en la oficina nueva | 0 | 24
+task 26 | Close == Cierre |
+  task 27 | Fix what is missing == Resolver pendientes | 5d | 25 | Facilities
+  task 28 | Clean and hand back the old office == Limpiar y entregar la oficina anterior | 3d | 23 | Contractor
+  task 29 | Move closed == Mudanza terminada | 0 | 27,28
